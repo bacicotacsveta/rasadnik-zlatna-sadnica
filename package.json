@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "check:deploy": "node scripts/check-deploy.mjs",
     "check:seo": "node scripts/check-seo.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "slike": "sh scripts/slike-480.sh"
   },
   "overrides": {
     "rolldown": "1.2.1"

@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { plantGallery, type Plant } from "@/lib/catalog";
+import { plantGallery, plantThumb, type Plant } from "@/lib/catalog";
 import { plantAlt } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -67,7 +67,7 @@ export function ProductGallery({ p, children }: { p: Plant; children?: ReactNode
               src={src}
               alt={many ? `${plantAlt(p)} – slika ${i + 1} od ${slides.length}` : plantAlt(p)}
               width={1024}
-              height={1280}
+              height={1024}
               loading={i === 0 ? "eager" : "lazy"}
               // Prva slika je najveći element na stranici proizvoda (LCP).
               fetchPriority={i === 0 ? "high" : "auto"}
@@ -127,9 +127,9 @@ export function ProductGallery({ p, children }: { p: Plant; children?: ReactNode
                 )}
               >
                 <img
-                  src={src}
-                  alt=""
-                  width={64}
+                  src={plantThumb(src)}
+                  alt={`${plantAlt(p)} – sličica ${i + 1}`}
+                  width={80}
                   height={80}
                   loading="lazy"
                   decoding="async"

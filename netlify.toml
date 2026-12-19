@@ -125,28 +125,10 @@
 # Keširanje. /assets/* (imena sa hešom) već dobija „immutable" iz builda (dist/_headers).
 # Slike u public/ nemaju heš u imenu, pa se keširaju 7 dana i osvežavaju u pozadini.
 # Putanje su navedene poimence (bez džokera), da se pravilo ne bi poklopilo sa /assets/*.
+# Slike iz public/ (osim /ikonice) dobijaju isto pravilo iz dist/_headers, koji pravi
+# scripts/prerender.mjs za svaki fajl posebno (/sadnice/* ne sme džokerom: tu su i HTML stranice).
 [[headers]]
   for = "/ikonice/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
-
-[[headers]]
-  for = "/finallogo.webp"
-  [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
-
-[[headers]]
-  for = "/pocetnastranica1.webp"
-  [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
-
-[[headers]]
-  for = "/pocetnastranica2.webp"
-  [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
-
-[[headers]]
-  for = "/onama.webp"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 

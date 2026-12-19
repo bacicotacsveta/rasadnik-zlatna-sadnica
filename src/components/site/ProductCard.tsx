@@ -6,6 +6,7 @@ import {
   formatPrice,
   isOnSale,
   plantImage,
+  plantSrcSet,
   priceLabel,
   stockLabel,
   type Plant,
@@ -87,9 +88,13 @@ export function ProductImage({
   className?: string;
   eager?: boolean;
 }) {
+  const src = plantImage(p);
   return (
     <img
-      src={plantImage(p)}
+      src={src}
+      srcSet={plantSrcSet(src)}
+      // Kartica: 1 kolona na telefonu, do 4 u redu na računaru.
+      sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 92vw"
       alt={plantAlt(p)}
       width={900}
       height={900}
@@ -163,7 +168,7 @@ export function ProductCard({
           <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-olive">
             {p.category.name}
           </p>
-          <h3 className="mt-1 font-serif text-[1.05rem] font-semibold leading-snug tracking-[-0.015em] sm:text-lg">
+          <p className="mt-1 font-serif text-[1.05rem] font-semibold leading-snug tracking-[-0.015em] sm:text-lg">
             <Link
               to="/sadnice/$kategorija/$sadnica"
               params={params}
@@ -171,7 +176,7 @@ export function ProductCard({
             >
               {p.name}
             </Link>
-          </h3>
+          </p>
         </div>
         {list && p.description && (
           <p className="line-clamp-3 text-sm text-muted-foreground">{plainText(p.description)}</p>

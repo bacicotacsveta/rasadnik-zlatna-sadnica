@@ -8,6 +8,8 @@ import {
   formatPrice,
   isOnSale,
   plantImage,
+  plantSrcSet,
+  plantThumb,
   priceLabel,
   shuffle,
   useCategories,
@@ -47,7 +49,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
       title: `Sadnice voća, loze i ruža — Velika Drenova | ${site.shortName}`,
-      description: `${site.name}: kalemljene sadnice voća, vinove loze, ruža, četinara i ukrasnog bilja iz Velike Drenove. Poručite online, dostava u celoj Srbiji, plaćanje pouzećem.`,
+      description: `${site.name} iz Velike Drenove: kalemljene sadnice voća, vinove loze, ruža i ukrasnog bilja. Dostava u celoj Srbiji, plaćanje pouzećem.`,
       path: "/",
     }),
   component: Home,
@@ -114,7 +116,8 @@ function Hero() {
             </h1>
             <p className="mt-6 max-w-xl text-lg text-spruce-foreground/85">
               Kalemljene sadnice voća, vinove loze, ruža i ukrasnog bilja iz Velike Drenove — sela
-              sa vekovnom tradicijom kalemarstva. Poručite online, platite kad sadnice stignu.
+              sa vekovnom tradicijom kalemarstva. Sadnice koje rastu zdravo i rađaju plod vredan kao
+              zlato. Poručite online, platite kad sadnice stignu.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/svi-artikli" className={btn({ variant: "amber", size: "lg" })}>
@@ -144,6 +147,8 @@ function Hero() {
             {a && (
               <img
                 src={plantImage(a)}
+                srcSet={plantSrcSet(plantImage(a))}
+                sizes="(min-width: 1024px) 380px, 60vw"
                 alt={plantAlt(a)}
                 width={900}
                 height={900}
@@ -153,7 +158,7 @@ function Hero() {
             )}
             {b && (
               <img
-                src={plantImage(b)}
+                src={plantThumb(plantImage(b))}
                 alt={plantAlt(b)}
                 width={900}
                 height={900}
@@ -163,7 +168,7 @@ function Hero() {
             )}
             {c && (
               <img
-                src={plantImage(c)}
+                src={plantThumb(plantImage(c))}
                 alt={plantAlt(c)}
                 width={900}
                 height={900}
@@ -185,8 +190,8 @@ function Hero() {
                 )}
               >
                 <img
-                  src={plantImage(p)}
-                  alt=""
+                  src={plantThumb(plantImage(p))}
+                  alt={plantAlt(p)}
                   width={56}
                   height={56}
                   className="h-14 w-14 shrink-0 rounded-xl object-cover"
@@ -243,7 +248,7 @@ function CategoryRail() {
               <span className="relative block h-24 w-24 overflow-hidden rounded-full bg-paper ring-2 ring-transparent ring-offset-2 ring-offset-background transition-all group-hover:ring-lime sm:h-28 sm:w-28">
                 <img
                   src={imageFor(c)}
-                  alt=""
+                  alt={c.name}
                   width={160}
                   height={160}
                   loading="lazy"
@@ -324,7 +329,7 @@ function CategoryBento() {
             >
               <img
                 src={imageFor(c)}
-                alt=""
+                alt={c.name}
                 width={900}
                 height={900}
                 loading="lazy"

@@ -3,6 +3,7 @@ import { ChevronDown, LayoutGrid, List } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
   categoryImage,
+  plantSrcSet,
   effectivePrice,
   fetchCategory,
   fetchPlants,
@@ -165,9 +166,11 @@ function CategoryPage() {
         <div className="relative min-h-56 lg:min-h-full">
           <img
             src={categoryImage(c)}
+            srcSet={plantSrcSet(categoryImage(c))}
+            sizes="(min-width: 1024px) 520px, 100vw"
             alt={`${c.name} — rasadnik Zlatna Sadnica`}
             width={1024}
-            height={1280}
+            height={1024}
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover lg:rounded-l-[2rem]"
           />

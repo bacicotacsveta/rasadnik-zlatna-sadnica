@@ -270,6 +270,20 @@ export const categoryImage = (c: Pick<Category, "slug" | "image_url">) =>
 export const plantImage = (p: Pick<Plant, "image_url" | "category">) =>
   p.image_url || fallbackImage(p.category.slug);
 
+/**
+ * srcset za slike iz public/sadnice: uz original (1024 px) postoji i manja verzija od 480 px u
+ * public/sadnice-480 (pravi je `npm run slike`). Za slike sa druge adrese (Supabase Storage,
+ * spoljni link) manja verzija ne postoji → undefined, browser uzima samo `src`.
+ */
+export const plantSrcSet = (src: string): string | undefined => {
+  const m = /^\/sadnice\/([^/]+\.webp)$/.exec(src);
+  return m ? `/sadnice-480/${m[1]} 480w, ${src} 1024w` : undefined;
+};
+
+/** Manja verzija slike (480 px) za sličice do ~200 px; ostale adrese ostaju iste. */
+export const plantThumb = (src: string): string =>
+  src.replace(/^\/sadnice\/([^/]+\.webp)$/, "/sadnice-480/$1");
+
 /** Sve slike sadnice za galeriju: glavna, druga (sadnica/kalem), pa dodatne — bez duplikata. */
 export const plantGallery = (
   p: Pick<Plant, "image_url" | "hover_image_url" | "gallery_urls" | "category">,

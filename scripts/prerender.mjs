@@ -14,7 +14,7 @@
 // Stranica koja ovde ne postoji (npr. sadnica dodata posle builda) i dalje radi: pravi je server.
 // Zastareli podaci na statičkim stranicama (cena, stanje) osvežavaju se u browseru odmah po
 // otvaranju (src/components/site/CatalogLive.tsx).
-import { mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -156,6 +156,39 @@ console.log(
     `van mape: ${emptyCategories} praznih kategorija, ${duplicates} duplikata sadnica`,
 );
 console.log("[prerender] robots.txt, llms.txt, llms-full.txt napravljeni");
+
+// --- Keš za slike iz public/ ---------------------------------------------------
+// Netlify ne podržava džoker po ekstenziji („/sadnice/*.webp"), a „/sadnice/*" bi keširao i HTML
+// stranice kategorija i sadnica. Zato pravilo ide za svaki fajl slike posebno, u dist/_headers.
+const IMAGE_RE = /\.(webp|avif|png|jpe?g|svg|gif)$/i;
+const imageRules = [];
+for (const dir of ["", "sadnice", "sadnice-480"]) {
+  for (const f of readdirSync(join(root, "public", dir))) {
+    if (IMAGE_RE.test(f)) imageRules.push(`/${dir ? `${dir}/` : ""}${f}`);
+  }
+}
+appendFileSync(
+  join(root, "dist", "_headers"),
+  "\n" +
+    imageRules
+      .map((p) => `${p}\n  Cache-Control: public, max-age=604800, stale-while-revalidate=86400\n`)
+      .join(""),
+);
+console.log(`[prerender] _headers: keš za ${imageRules.length} slika`);
+
+// Svaka slika u public/sadnice mora imati manju verziju u public/sadnice-480 (srcset na sajtu
+// je pretpostavlja). Bez nje bi telefon prikazao praznu sliku → build se zaustavlja.
+const small = new Set(readdirSync(join(root, "public", "sadnice-480")));
+const missingSmall = readdirSync(join(root, "public", "sadnice")).filter(
+  (f) => f.endsWith(".webp") && !small.has(f),
+);
+if (missingSmall.length) {
+  console.error(
+    `[prerender] GREŠKA: ${missingSmall.length} slika nema manju verziju (npr. ${missingSmall[0]}). ` +
+      "Pokrenite: npm run slike — pa commit-ujte public/sadnice-480.",
+  );
+  process.exit(1);
+}
 
 // Supabase klijent drži otvorenu vezu, pa proces ne bi sam završio.
 process.exit(0);

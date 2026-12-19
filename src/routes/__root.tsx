@@ -182,11 +182,15 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang={SITE_LANG} suppressHydrationWarning>
       <head>
         {/* Pre prvog iscrtavanja: oznaka da JS radi (.reveal) i da li je posetilac već birao
-            kolačiće (tada se baner iz HTML-a odmah sakriva, bez treptaja). */}
+            kolačiće (tada se baner iz HTML-a odmah sakriva, bez treptaja).
+            Netlify (besplatni plan) u <head> ubacuje komentar i prazan red; React ih vidi kao
+            razliku od HTML-a sa servera (greška #418), pa se ovde uklanjaju pre hidratacije. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "var d=document.documentElement;d.classList.add('js');" +
+              "var d=document.documentElement;" +
+              "for(var n=document.head.firstChild,x;n;n=x){x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!n.data.trim()))n.remove()}" +
+              "d.classList.add('js');" +
               "try{var c=localStorage.getItem('nale-kolacici-v1');if(c==='all'||c==='necessary')d.classList.add('kolacici-izabrani')}catch(e){}",
           }}
         />

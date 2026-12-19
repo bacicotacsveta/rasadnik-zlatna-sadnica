@@ -134,3 +134,11 @@ Sve iznad ovog odeljka je istorija prethodnog klijenta. Važeći dokumenti: `doc
 - **IndexNow:** ključ `public/1560bf2045bd9a174d1dc87dfa54588f.txt`, komanda `npm run indexnow` (posle objave, šalje sve adrese iz sitemap-a Bing-u/Yandex-u; Bing napaja ChatGPT pretragu i Copilot).
 - **Domen potvrđen (19. 12. 2026):** `https://rasadnikzlatnasadnica.com` (upisan u `src/config/site-url.json`). Ime sajta je „Rasadnik Zlatna Sadnica"; „zaltna" u imenu foldera projekta je samo greška u kucanju.
 - **Otvoreno:** koordinate (`site.geo`), profili (`site.social`), GA ID, Google Business Profile.
+
+## Runda 2 — popravke po SEO alatima (seositecheckup, seobility, backlinko)
+- React greška #418 na produkciji: Netlify (besplatni plan) ubacuje komentar u `<head>`; inline skripta u `__root.tsx` ga uklanja pre hidratacije.
+- Sve slike imaju alt; logo je `logo-mark.webp`; nekorišćene slike uklonjene iz `public/`.
+- Manje slike: `public/sadnice-480/` (480px WebP) + `srcSet` (`plantSrcSet`, `plantThumb` u `catalog.ts`). **Posle dodavanja novih slika u `public/sadnice/` obavezno `npm run slike`** — build pada ako fali 480 verzija.
+- Keš zaglavlja za slike generiše `scripts/prerender.mjs` u `dist/_headers`.
+- Meta opis početne 144 znaka, reči iz H1 u tekstu, uklonjen duplikat teksta u footeru, nazivi u karticama `<p>` umesto `<h3>`.
+- Ostaje vlasniku: domen (non-www kao primarni), GA ID u `site.gaId`, Search Console/Bing, backlinkovi, `npm run indexnow` kad domen proradi.

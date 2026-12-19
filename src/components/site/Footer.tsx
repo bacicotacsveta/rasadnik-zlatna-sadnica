@@ -103,7 +103,7 @@ export function Footer() {
                 Zlatna Sadnica
               </p>
             </Link>
-            <p className="mt-5 max-w-sm text-sm text-bark-foreground/70">{site.about}</p>
+            <p className="mt-5 max-w-sm text-sm text-bark-foreground/70">{site.description}</p>
             {socialLinks.length > 0 && (
               <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                 {socialLinks.map(([label, href]) => (

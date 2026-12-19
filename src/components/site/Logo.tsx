@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
-/** Znak rasadnika (public/logozlatnasadnica.png), zaobljen. */
+/** Znak rasadnika (public/logo-mark.webp), zaobljen. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <img
-      src="/logo-mark.png"
-      alt=""
+      src="/logo-mark.webp"
+      alt="Logo Rasadnik Zlatna Sadnica"
       aria-hidden="true"
       width={48}
       height={48}
