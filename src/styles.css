@@ -1,0 +1,422 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-hand: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-spruce: var(--spruce);
+  --color-spruce-foreground: var(--spruce-foreground);
+  --color-olive: var(--olive);
+  --color-bark: var(--bark);
+  --color-bark-foreground: var(--bark-foreground);
+  --color-kraft: var(--kraft);
+  --color-kraft-foreground: var(--kraft-foreground);
+  --color-amber: var(--amber);
+  --color-amber-foreground: var(--amber-foreground);
+  --color-paper: var(--paper);
+  --color-plum: var(--plum);
+  --color-plum-foreground: var(--plum-foreground);
+  --color-indigo: var(--indigo);
+  --color-lime: var(--lime);
+}
+
+/*
+  Paleta „Garden" (Zlatna Sadnica, 2026/12):
+    #92c12e lime · #446d44 zelena · #44580f maslinasta · #69334b šljiva · #3e3465 indigo
+  Nazivi tokena su istorijski i koriste se u celom sajtu, pa su zadržani:
+    spruce = zelena #446d44 (brend, navigacija), amber/kraft = lime #92c12e (CTA, akcenti),
+    olive  = maslinasta #44580f (sitne oznake), bark = indigo #3e3465 (footer, tamne površine),
+    plum   = šljiva #69334b (akcije, istaknuto).
+*/
+:root {
+  color-scheme: light;
+  --radius: 1.25rem;
+  --lime: #92c12e;
+  --plum: #69334b;
+  --plum-foreground: #fbf4f7;
+  --indigo: #3e3465;
+  --paper: #f1f4e6;
+  --background: #fbfaf5;
+  --foreground: #1d2414;
+  --card: #ffffff;
+  --card-foreground: #1d2414;
+  --popover: #ffffff;
+  --popover-foreground: #1d2414;
+  --spruce: #446d44;
+  --spruce-foreground: #fbfaf5;
+  --olive: #44580f;
+  --bark: #3e3465;
+  --bark-foreground: #f4f2fb;
+  --kraft: #92c12e;
+  --kraft-foreground: #18200a;
+  --amber: #92c12e;
+  --amber-foreground: #18200a;
+  --primary: var(--spruce);
+  --primary-foreground: var(--spruce-foreground);
+  --secondary: #e9f0d6;
+  --secondary-foreground: #44580f;
+  --muted: #f0f1e8;
+  --muted-foreground: #5b6150;
+  --accent: var(--amber);
+  --accent-foreground: var(--amber-foreground);
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #e2e5d3;
+  --input: #cfd4bd;
+  --ring: #446d44;
+  /* Tri nivoa senke: elev-1 (kartice u mirovanju), soft (hover, paneli), lift (istaknuto). */
+  --shadow-card: 0 1px 2px rgb(62 52 101 / 0.06), 0 1px 1px rgb(62 52 101 / 0.04);
+  --shadow-soft: 0 1px 2px rgb(62 52 101 / 0.06), 0 14px 30px -16px rgb(62 52 101 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(62 52 101 / 0.06), 0 28px 56px -26px rgb(62 52 101 / 0.45);
+  --gradient-hero: linear-gradient(
+    180deg,
+    rgb(29 36 20 / 0.1) 0%,
+    rgb(29 36 20 / 0.3) 45%,
+    rgb(29 36 20 / 0.88) 100%
+  );
+  --gradient-amber: linear-gradient(135deg, #a6d23d, #92c12e 55%, #7aa621);
+  --space-section: clamp(4rem, 9vw, 8rem);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select {
+    cursor: pointer;
+  }
+  .hero-float {
+    animation: hero-float 6s ease-in-out infinite;
+  }
+  .ticker {
+    animation: ticker 40s linear infinite;
+  }
+  .ticker:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker {
+      animation: none;
+    }
+    .hero-float {
+      animation: none;
+    }
+  }
+  /* Jedinstvena strelica za sva <select> polja (sistemska je bila zalepljena uz ivicu). */
+  select:not([multiple]):not(.appearance-none) {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.75rem !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2344580f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@utility section-y {
+  padding-block: var(--space-section);
+}
+@utility display-1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 1.3rem + 6vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+@utility display-2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.9rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+@utility display-3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.15rem + 1.2vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+@utility hand {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 300;
+}
+@utility elev-1 {
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+@utility bg-hero-fade {
+  background: var(--gradient-hero);
+}
+@utility bg-amber-grad {
+  background: var(--gradient-amber);
+}
+@utility arch {
+  border-radius: 999px 999px var(--radius) var(--radius);
+}
+@utility blob {
+  border-radius: 58% 42% 46% 54% / 45% 52% 48% 55%;
+}
+@utility paper-grain {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+@utility wood-grain {
+  background-color: var(--bark);
+  background-image:
+    repeating-linear-gradient(92deg, oklch(1 0 0 / 0.025) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, oklch(0 0 0 / 0.08) 0 1px, transparent 1px 23px);
+}
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+@utility kraft-tag {
+  background: var(--kraft);
+  color: var(--kraft-foreground);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  padding: 0.3rem 0.75rem 0.3rem 1.1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Baner za kolačiće je u HTML-u sa servera; posetiocu koji je već birao se ne prikazuje. */
+.kolacici-izabrani [data-cookie-banner] {
+  display: none;
+}
+
+/* Reveal: content is visible without JS; hidden only once JS marks <html class="js">. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: page-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Ukrasi (.sway, .spin-slow) su statični: stalne animacije su opterećivale telefon bez koristi. */
+
+/* Stavke glavne navigacije ulaze jedna za drugom pri učitavanju stranice (--i = redni broj). */
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nav-item-in {
+  animation: nav-item-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 50ms + 80ms);
+}
+
+/* Traka koja odbrojava vreme do zatvaranja promo obaveštenja; pauzira se dok je miš preko njega. */
+@keyframes popup-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.popup-timer {
+  transform-origin: left;
+  animation: popup-timer 14s linear forwards;
+}
+.popup:hover .popup-timer,
+.popup:focus-within .popup-timer {
+  animation-play-state: paused;
+}
+
+@keyframes hero-mask {
+  from {
+    clip-path: inset(18% 12% 18% 12% round 2rem);
+    transform: scale(1.12);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    transform: scale(1);
+  }
+}
+.hero-mask {
+  animation: hero-mask 1.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes word-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.word-up {
+  animation: word-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,167 @@
+# Netlify podešavanja. Uputstvo za postavljanje: docs/DEPLOY-NETLIFY.md
+[build]
+  # Build za Netlify + statički HTML svih javnih stranica, sitemap, robots.txt i llms.txt
+  # (scripts/prerender.mjs).
+  command = "npm run build:netlify"
+  publish = "dist"
+
+[build.environment]
+  # Build pravi izlaz za Netlify (stranice renderuje Netlify funkcija), a ne za Cloudflare.
+  NITRO_PRESET = "netlify"
+  NODE_VERSION = "22"
+  # Ove dve vrednosti su javne i namerno završavaju u kodu za browser, pa ih Netlify-jeva
+  # provera tajni ne treba da prijavljuje kao curenje.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY"
+
+# Stare adrese ponude trajno vode na nove (isto radi i server u src/server.ts).
+[[redirects]]
+  from = "/ponuda"
+  to = "/sadnice"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ponuda/*"
+  to = "/sadnice/:splat"
+  status = 301
+  force = true
+
+# Stranice „/vrste/…" su spojene sa kategorijama (isti upit su ciljale dve stranice).
+# Ista pravila su u src/site-routes.ts (legacyRedirects) — menjati oba mesta.
+[[redirects]]
+  from = "/vrste/sadnice-jabuke"
+  to = "/sadnice/sadnice-jabuke"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-kruske"
+  to = "/sadnice/sadnice-kruske"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-sljive"
+  to = "/sadnice/sadnice-sljive"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-tresnje"
+  to = "/sadnice/sadnice-tresnje"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-visnje"
+  to = "/sadnice/sadnice-visnje"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-kajsije"
+  to = "/sadnice/sadnice-kajsije"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-breskve"
+  to = "/sadnice/sadnice-breskve"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-maline"
+  to = "/sadnice/sadnice-maline"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-kupine"
+  to = "/sadnice/sadnice-kupine"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/sadnice-oraha-i-lesnika"
+  to = "/sadnice/sadnice-oraha"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/lozni-kalemovi"
+  to = "/sadnice/sadnice-vinove-loze"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vrste/*"
+  to = "/sadnice"
+  status = 301
+  force = true
+
+# NAPOMENA O DOMENU (ništa se ne upisuje ovde):
+#  - www → bez www i http → https Netlify radi sam (301) čim se agrokomonline.com postavi kao
+#    „Primary domain"; tada i adresa *.netlify.app sama preusmerava na domen.
+#  - Adresa sajta za canonical/sitemap/šemu je na JEDNOM mestu: src/config/site-url.json.
+#  - Nepostojeće adrese vraćaju pravi 404 (pravi ga serverska funkcija); ovde NEMA pravila
+#    „/* → /index.html 200" i ne sme se dodati (to bi svaku grešku pretvorilo u „meki 404").
+
+# Zaglavlja za statičke fajlove: slike, /assets i stranice koje se pri buildu prave kao statički
+# HTML (/, /o-nama, /kontakt). Netlify ih NE primenjuje na stranice koje renderuje funkcija — one
+# dobijaju ista zaglavlja iz src/lib/security-headers.ts. Ako menjaš jedno mesto, promeni i drugo
+# (adresa Supabase projekta je ovde upisana ručno; javna je).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://dzflmcdpzobaqelqbscd.supabase.co wss://dzflmcdpzobaqelqbscd.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# Keširanje. /assets/* (imena sa hešom) već dobija „immutable" iz builda (dist/_headers).
+# Slike u public/ nemaju heš u imenu, pa se keširaju 7 dana i osvežavaju u pozadini.
+# Putanje su navedene poimence (bez džokera), da se pravilo ne bi poklopilo sa /assets/*.
+[[headers]]
+  for = "/ikonice/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/finallogo.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/pocetnastranica1.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/pocetnastranica2.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/onama.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/og.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=86400"

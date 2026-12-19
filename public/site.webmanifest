@@ -1,0 +1,14 @@
+{
+  "name": "Rasadnik Zlatna Sadnica",
+  "short_name": "Zlatna Sadnica",
+  "description": "Voćne sadnice, vinova loza, bobičasto i egzotično voće, ruže, četinari i ukrasno drveće. Velika Drenova, Trstenik.",
+  "lang": "sr-Latn",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#446d44",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
