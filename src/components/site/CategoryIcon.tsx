@@ -366,15 +366,11 @@ const PHOTO_ALIASES: Record<string, string> = {
   "stare-sorte-dunje": "sadnice-dunje",
 };
 
-// „sadnice-vinove-loze" → „Sadnice vinove loze" (alt tekst ikonice).
-const readable = (name: string) =>
-  (name.charAt(0).toUpperCase() + name.slice(1)).replace(/-/g, " ");
-
 function PhotoIcon({ name, className }: { name: string; className?: string | undefined }) {
   return (
     <img
       src={`/ikonice/${name}.webp`}
-      alt={readable(name)}
+      alt=""
       aria-hidden="true"
       width={128}
       height={128}

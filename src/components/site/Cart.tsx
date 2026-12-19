@@ -110,7 +110,7 @@ export function CartLine({ item, onNavigate }: { item: CartItem; onNavigate?: ()
       >
         <img
           src={cartImage(item)}
-          alt={item.name}
+          alt=""
           width={160}
           height={192}
           loading="lazy"

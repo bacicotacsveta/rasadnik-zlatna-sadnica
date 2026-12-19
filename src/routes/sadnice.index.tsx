@@ -164,9 +164,9 @@ function Ponuda() {
                       >
                         <img
                           src={imageFor(c)}
-                          alt={c.name}
+                          alt=""
                           width={1024}
-                          height={1024}
+                          height={1280}
                           loading={i < 1 ? "eager" : "lazy"}
                           className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-[1.06]"
                         />
