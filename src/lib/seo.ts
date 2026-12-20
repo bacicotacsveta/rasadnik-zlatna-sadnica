@@ -238,6 +238,7 @@ export const organizationLd = {
     "Tropsko i egzotično voće",
     "Sadnice ruža",
     "Četinari i ukrasno drveće",
+    "Začinsko i lekovito bilje",
     "Sadnja i nega voćnih sadnica",
   ],
   email: site.email,

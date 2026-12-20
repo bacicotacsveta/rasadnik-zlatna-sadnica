@@ -296,7 +296,7 @@ function Placanje() {
                 <li key={i.id} className="flex items-center gap-3 py-3">
                   <img
                     src={cartImage(i)}
-                    alt=""
+                    alt={i.name}
                     width={96}
                     height={112}
                     loading="lazy"

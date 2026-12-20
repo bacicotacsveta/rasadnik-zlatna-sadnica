@@ -62,3 +62,7 @@ Insert u `customers`/`orders`/`order_items` ide samo kroz `create_order`.
 - `create_order` računa `coalesce(sale_price, price)` i odbija porudžbinu ispod 1200 RSD.
 - `get_order_public(p_order_id uuid)` — security definer, execute za `anon` i `authenticated`; vraća jednu porudžbinu sa stavkama po tačnom id-u (bez telefona i emaila kupca), `null` ako ne postoji. Koristi je stranica `/porudzbina/$id` (QR kod za kupca).
 - Stablo kategorija: `supabase/agrokom-kategorije.sql` (idempotentno, upsert po slug-u). „Svi proizvodi” (/svi-artikli) i „Proizvodi na akciji” (/akcija) su stranice, ne kategorije.
+
+## Začinsko bilje (dec 2026)
+- `supabase/zacinsko-bilje.sql`: kategorija `zacinsko-bilje` + 5 sadnica (nana-mojito, zalfija, origano, bosiljak, santolina), po 350 din, sa opisima. Slike/ikonica se dodaju naknadno (ikonica: `public/ikonice/zacinsko-bilje.webp` + slug u PHOTO listi u `CategoryIcon.tsx`).
+- Tekst kategorije (uvod, saveti, FAQ) u `src/data/category-content.ts`.

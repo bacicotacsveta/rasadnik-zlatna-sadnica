@@ -236,6 +236,30 @@ export const categoryContent: Record<string, CategoryContent> = {
       },
     ],
   },
+  "zacinsko-bilje": {
+    lead: "Začinsko bilje se gaji zbog mirisnih listova za kuhinju, čaj i napitke, a mnoge vrste su i lekovite i medonosne. Nana, žalfija, origano, bosiljak i santolina uspevaju u bašti, ali i u saksiji na terasi ili prozoru.",
+    tips: [
+      "većina začinskog bilja voli sunčan i topao položaj",
+      "zemljište treba da bude propusno, bez zadržavanja vode",
+      "žalfija, origano i santolina podnose sušu, a nana i bosiljak traže redovno zalivanje",
+      "bosiljak ne podnosi mraz, pa se napolje sadi tek sredinom maja",
+      "redovno branje vrhova čini biljku gušćom",
+    ],
+    faq: [
+      {
+        q: "Može li začinsko bilje da se gaji u saksiji?",
+        a: "Može. Sve ove vrste dobro uspevaju u saksiji ili žardinjeri, uz dobru drenažu na dnu.",
+      },
+      {
+        q: "Koje začinsko bilje traje više godina?",
+        a: "Nana, žalfija, origano i santolina su višegodišnje biljke, a bosiljak je jednogodišnji.",
+      },
+      {
+        q: "Kada se bere začinsko bilje za sušenje?",
+        a: "Najbolje pred cvetanje ili na početku cvetanja, kada listovi imaju najviše arome. Suši se u hladu.",
+      },
+    ],
+  },
 };
 
 const FRUIT_ADVICE = ["kada-saditi-voce", "kako-posaditi-vocku", "oprasivanje-voca"];
@@ -247,7 +271,7 @@ export function adviceFor(slug: string, parentSlug?: string | null): string[] {
   const s = `${parentSlug ?? ""} ${slug}`;
   if (/vinove-loze|vinske-sorte|stone-sorte/.test(s)) return VINE_ADVICE;
   if (/jagodicast|bobicast|jagode|maline|kupine/.test(s)) return BERRY_ADVICE;
-  if (/ukrasn|ruze|uvoz/.test(s)) return [];
+  if (/ukrasn|ruze|uvoz|zacinsk/.test(s)) return [];
   return FRUIT_ADVICE;
 }
 
