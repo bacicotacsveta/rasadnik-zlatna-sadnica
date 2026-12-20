@@ -51,7 +51,7 @@ export const site = {
   },
   // Potvrda vlasništva sajta meta tagom (samo vrednost atributa `content`). Za Google je bolja
   // potvrda preko DNS-a (Domain property), pa ovo najčešće ostaje prazno.
-  verification: { google: "", bing: "" },
+  verification: { google: "tTvVJeLMLibhY9i1sCI6wAdFr8pbdbA18h7moGTAmkQ", bing: "" },
   // Autor sajta (potpis u footeru).
   agency: { name: "VelByte", url: "https://velbyte.netlify.app/" },
   // Google Analytics 4 ID merenja (učitava se samo uz saglasnost za kolačiće).
