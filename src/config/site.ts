@@ -57,6 +57,8 @@ export const site = {
   // Google Analytics 4 ID merenja (učitava se samo uz saglasnost za kolačiće).
   // Prazno = analitika isključena. Upiši novi G-… ID kad bude napravljen.
   gaId: "",
+  /** Google Tag Manager kontejneri (Analytics + Google tag); učitavaju se tek uz saglasnost. */
+  gtmIds: ["GTM-5MQC42FZ", "GTM-T6RFN3PK"],
   themeColor: "#44580f",
 } as const;
 

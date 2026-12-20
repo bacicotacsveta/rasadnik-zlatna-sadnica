@@ -13,7 +13,7 @@ function gtag(..._args: unknown[]) {
 
 /** Šalje GA4 događaj. Bezbedno za poziv bilo gde u browseru (na serveru ne radi ništa). */
 export function track(event: string, params: Record<string, unknown> = {}): void {
-  if (typeof window === "undefined" || !site.gaId) return;
+  if (typeof window === "undefined" || (!site.gaId && !site.gtmIds.length)) return;
   // Stranica porudžbine ima tajni id u adresi — sa nje se ne beleži ništa.
   if (window.location.pathname.startsWith("/porudzbina/")) return;
   try {

@@ -350,6 +350,7 @@ const PHOTO_ICONS = new Set([
   "ruze-cajevke",
   "ruze-polijante",
   "bastensko-cvece",
+  "zacinsko-bilje",
   "tropsko-i-egzoticno-voce",
   "stubasto-i-mini-voce",
   "bobicasto-i-jagodicasto-voce",

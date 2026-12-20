@@ -146,20 +146,20 @@ function CategoryPage() {
             <h1 className="display-1 mt-4 text-white">{c.name}</h1>
             {c.description && <p className="mt-4 max-w-xl text-white/75">{c.description}</p>}
           </div>
-          <dl className="grid max-w-md grid-cols-3 gap-3 text-center">
-            <div className="rounded-2xl bg-white/10 p-3">
-              <dt className="text-[0.65rem] uppercase tracking-widest text-white/60">Sorti</dt>
+          <dl className="grid max-w-md grid-cols-3 gap-2 text-center sm:gap-3">
+            <div className="rounded-2xl bg-white/10 px-1.5 py-3 sm:p-3">
+              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">Sorti</dt>
               <dd className="font-serif text-3xl font-extrabold text-lime">{plants.length}</dd>
             </div>
-            <div className="rounded-2xl bg-white/10 p-3">
-              <dt className="text-[0.65rem] uppercase tracking-widest text-white/60">Od</dt>
-              <dd className="font-serif text-xl font-extrabold leading-9">
+            <div className="rounded-2xl bg-white/10 px-1.5 py-3 sm:p-3">
+              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">Od</dt>
+              <dd className="whitespace-nowrap font-serif text-[clamp(0.85rem,4vw,1.25rem)] font-extrabold leading-9 sm:text-xl">
                 {minPrice ? `${minPrice} RSD` : "—"}
               </dd>
             </div>
-            <div className="rounded-2xl bg-white/10 p-3">
-              <dt className="text-[0.65rem] uppercase tracking-widest text-white/60">Plaćanje</dt>
-              <dd className="font-serif text-xl font-extrabold leading-9">pouzećem</dd>
+            <div className="rounded-2xl bg-white/10 px-1.5 py-3 sm:p-3">
+              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">Plaćanje</dt>
+              <dd className="whitespace-nowrap font-serif text-[clamp(0.85rem,4vw,1.25rem)] font-extrabold leading-9 sm:text-xl">pouzećem</dd>
             </div>
           </dl>
         </div>

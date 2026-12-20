@@ -10,7 +10,7 @@ declare global {
 }
 
 /**
- * Google Analytics 4 (gtag.js). Učitava se tek kad posetilac izabere "Prihvatam sve";
+ * Google Tag Manager (site.gtmIds) i Google Analytics 4 (gtag.js, site.gaId). Učitava se tek kad posetilac izabere "Prihvatam sve";
  * sa "Samo neophodno" se ne učitava ništa.
  */
 export function Analytics() {
@@ -32,6 +32,17 @@ export function Analytics() {
       ad_personalization: "granted",
       analytics_storage: "granted",
     });
+    // Google Tag Manager (GTM-…): standardni početni događaj „gtm.js", pa skripta kontejnera.
+    for (const gtm of site.gtmIds) {
+      const sid = `gtm-${gtm}`;
+      if (document.getElementById(sid)) continue;
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      const g = document.createElement("script");
+      g.id = sid;
+      g.async = true;
+      g.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`;
+      document.head.appendChild(g);
+    }
     const id = site.gaId;
     if (!id || document.getElementById("ga-script")) return;
     window.dataLayer = window.dataLayer || [];
