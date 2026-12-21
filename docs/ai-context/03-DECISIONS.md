@@ -76,3 +76,8 @@
 - Dostava se i dalje ne naplaćuje preko sajta; na /informacije-o-dostavi su okvirne cene (≈700 RSD, do ≈1000 RSD za 50+ sadnica).
 - Povraćaj ostaje 14 dana (zakonski rok), ne 7.
 - Header više nije `fixed`: u toku stranice, lepi se samo red navigacije; stranice ne trebaju veliki `pt-*`.
+
+## Meta Pixel
+- ID `2557854641372514` u `src/config/site.ts` (metaPixelId). Učitava ga `src/components/site/Analytics.tsx` samo uz „Prihvatam sve"; PageView pri svakoj promeni stranice.
+- Događaji iz `trackCommerce` (`src/lib/analytics.ts`): ViewContent, AddToCart, InitiateCheckout, Purchase (eventID order-<broj>); content_ids = id sadnice = g:id u /meta-feed.xml.
+- CSP: connect.facebook.net i www.facebook.com dodati u netlify.toml i security-headers.ts.

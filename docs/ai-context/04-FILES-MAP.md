@@ -100,3 +100,8 @@
 - Linkovi ka `https://www.sadniceprodaja.com/` su bili dodati pa UKLONJENI istog dana (odluka vlasnika): stari sajt se više ne koristi, vlasnik nema pristup ni njemu ni domenu, a linkovi sa ovog sajta jačaju samo stari sajt. Ne dodavati ih ponovo.
 - Ako klijent dobije pristup domenu `sadniceprodaja.com`: usmeriti ga na Netlify i upisati 301 preusmerenja starih adresa na nove u `netlify.toml` — tako novi sajt nasleđuje pozicije starog.
 - Potpis autora u footeru čita adresu iz `site.agency` (VelByte, `velbyte.netlify.app`).
+
+## Meta katalog (Data feed)
+- `/meta-feed.xml` — XML RSS 2.0 za Meta Commerce Manager, pravi ga `src/lib/meta-feed.ts`, poziva `src/server.ts` (Netlify serverska funkcija). Uvek svež iz baze; sadnice „cena na upit" nisu u feedu. id = `plants.id` (isti kao item_id u analitici).
+- Slike za feed: `public/sadnice-jpg/*.jpg` (JPG kopije WebP slika), pravi ih `npm run slike`.
+- Meta Pixel trenutno NE postoji na sajtu (samo GA4); ako se doda, content_ids = id sadnice.

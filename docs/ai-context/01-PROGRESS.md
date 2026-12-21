@@ -133,3 +133,13 @@ Pravilo: jedna faza po jedna; na sledeću se prelazi tek kad vlasnik potvrdi.
 - Uputstvo za vlasnika: `docs/EMAIL-UPUTSTVO.md`.
 - **Odluke vlasnika:** nema domena i verovatno ga neće ni biti → umesto Resend-a koristi se **Brevo**, sa pošiljaocem `rasadniknakic@gmail.com` (potvrđuje se kodom u Brevu). Na istu adresu stižu obaveštenja o novim porudžbinama i odgovori kupaca. (Prva verzija funkcije bila je za Resend; zamenjena je.)
 - Provereno: tipovi, lint i test za frontend deo; oblik Brevo zahteva po njihovoj dokumentaciji. **Nije provereno:** sama funkcija (nije pokrenuta nigde), stvarno slanje preko Brevo-a, isporuka (spam) i izgled mejlova.
+
+## Meta katalog (Data feed)
+- `/meta-feed.xml` — XML RSS 2.0 za Meta Commerce Manager, pravi ga `src/lib/meta-feed.ts`, poziva `src/server.ts` (Netlify serverska funkcija). Uvek svež iz baze; sadnice „cena na upit" nisu u feedu. id = `plants.id` (isti kao item_id u analitici).
+- Slike za feed: `public/sadnice-jpg/*.jpg` (JPG kopije WebP slika), pravi ih `npm run slike`.
+- Meta Pixel trenutno NE postoji na sajtu (samo GA4); ako se doda, content_ids = id sadnice.
+
+## Meta Pixel
+- ID `2557854641372514` u `src/config/site.ts` (metaPixelId). Učitava ga `src/components/site/Analytics.tsx` samo uz „Prihvatam sve"; PageView pri svakoj promeni stranice.
+- Događaji iz `trackCommerce` (`src/lib/analytics.ts`): ViewContent, AddToCart, InitiateCheckout, Purchase (eventID order-<broj>); content_ids = id sadnice = g:id u /meta-feed.xml.
+- CSP: connect.facebook.net i www.facebook.com dodati u netlify.toml i security-headers.ts.

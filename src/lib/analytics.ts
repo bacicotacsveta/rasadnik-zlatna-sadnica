@@ -41,4 +41,47 @@ export function trackCommerce(
   extra: Record<string, unknown> = {},
 ): void {
   track(event, { currency: "RSD", value: value(items), items: items.map(gaItem), ...extra });
+  trackMeta(event, items, extra);
+}
+
+const META_EVENTS = {
+  view_item: "ViewContent",
+  add_to_cart: "AddToCart",
+  begin_checkout: "InitiateCheckout",
+  purchase: "Purchase",
+} as const;
+
+/**
+ * Isti događaji za Meta Pixel. fbq postoji samo ako je posetilac prihvatio kolačiće
+ * (Analytics.tsx). content_ids = id sadnice = g:id u /meta-feed.xml.
+ */
+function trackMeta(
+  event: keyof typeof META_EVENTS,
+  items: Item[],
+  extra: Record<string, unknown>,
+): void {
+  if (typeof window === "undefined" || !site.metaPixelId) return;
+  if (window.location.pathname.startsWith("/porudzbina/")) return;
+  const fbq = (window as Window & { fbq?: (...a: unknown[]) => void }).fbq;
+  if (!fbq) return;
+  try {
+    const params = {
+      content_ids: items.map((it) => it.id),
+      content_type: "product",
+      contents: items.map((it) => ({
+        id: it.id,
+        quantity: it.qty ?? 1,
+        ...(it.price != null ? { item_price: it.price } : {}),
+      })),
+      ...(items.length === 1 && items[0] ? { content_name: items[0].name } : {}),
+      num_items: items.reduce((s, it) => s + (it.qty ?? 1), 0),
+      currency: "RSD",
+      value: typeof extra["value"] === "number" ? extra["value"] : value(items),
+    };
+    const order = extra["transaction_id"];
+    const eventID = order ? { eventID: `order-${String(order)}` } : undefined;
+    fbq("track", META_EVENTS[event], params, eventID);
+  } catch {
+    // merenje nikad ne sme da pokvari stranicu
+  }
 }

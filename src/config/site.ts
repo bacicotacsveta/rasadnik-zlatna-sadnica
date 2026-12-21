@@ -59,6 +59,11 @@ export const site = {
   gaId: "",
   /** Google Tag Manager kontejneri (Analytics + Google tag); učitavaju se tek uz saglasnost. */
   gtmIds: ["GTM-5MQC42FZ", "GTM-T6RFN3PK"],
+  /**
+   * Meta (Facebook) Pixel; učitava se tek uz saglasnost. content_ids = id sadnice, isto kao u
+   * katalogu /meta-feed.xml. Prazno = Pixel isključen.
+   */
+  metaPixelId: "2557854641372514",
   themeColor: "#44580f",
 } as const;
 

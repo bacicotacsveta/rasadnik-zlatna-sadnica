@@ -1,11 +1,22 @@
 import { useEffect } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { site } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { useConsent } from "@/lib/consent";
 
+type FbqStub = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[];
+  loaded: boolean;
+  version: string;
+  push: unknown;
+};
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
+    fbq?: (...args: unknown[]) => void;
+    _fbq?: unknown;
   }
 }
 
@@ -59,6 +70,34 @@ export function Analytics() {
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
     document.head.appendChild(s);
   }, [consent]);
+
+  // Meta (Facebook) Pixel — takođe samo uz "Prihvatam sve".
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => {
+    const id = site.metaPixelId;
+    if (consent !== "all" || !id) return;
+    if (pathname.startsWith("/porudzbina/")) return;
+    if (!window.fbq) {
+      // Standardni Meta „base code": red čekanja dok se fbevents.js ne učita.
+      const q = function (...args: unknown[]) {
+        if (q.callMethod) q.callMethod(...args);
+        else q.queue.push(args);
+      } as FbqStub;
+      q.queue = [];
+      q.loaded = true;
+      q.version = "2.0";
+      q.push = q;
+      window.fbq = q;
+      window._fbq = q;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(s);
+      window.fbq("init", id);
+    }
+    // PageView pri svakoj promeni stranice (sajt menja stranice bez ponovnog učitavanja).
+    window.fbq("track", "PageView");
+  }, [consent, pathname]);
 
   // Klik na telefon ili mejl bilo gde na sajtu (mnogi kupci zovu umesto da naruče preko sajta).
   // Jedan osluškivač na dokumentu, pa linkove ne treba posebno označavati.

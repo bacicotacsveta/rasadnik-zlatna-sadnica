@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { withSecurityHeaders } from "./lib/security-headers";
 import { redirectFor } from "./site-routes";
+import { META_FEED_PATH, metaFeedResponse } from "./lib/meta-feed";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -66,6 +67,13 @@ export default {
       if (target) {
         const location = `${target}${url.search}`;
         return withSecurityHeaders(new Response(null, { status: 301, headers: { location } }));
+      }
+      // Meta katalog proizvoda (javni XML feed, uvek svež iz baze).
+      if (
+        url.pathname === META_FEED_PATH &&
+        (request.method === "GET" || request.method === "HEAD")
+      ) {
+        return withSecurityHeaders(await metaFeedResponse());
       }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

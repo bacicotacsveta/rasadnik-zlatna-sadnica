@@ -21,9 +21,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Vaše podatke obrađuje prodavac — fizičko lice koje prodaje sadnice pod nazivom{" "}
-          {site.name}. Podatke obrađujemo u skladu sa Zakonom o zaštiti podataka o ličnosti
-          Republike Srbije.
+          Vaše podatke obrađuje prodavac — fizičko lice koje prodaje sadnice pod nazivom {site.name}
+          . Podatke obrađujemo u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije.
         </p>
         <SellerInfo />
       </>
@@ -50,7 +49,9 @@ const sections: LegalSection[] = [
         </p>
         <p>
           <strong>Brojanje poseta:</strong> ako izaberete „Prihvatam sve” na obaveštenju o
-          kolačićima, učitava se Google Analytics, koji meri posete i može da postavi kolačiće.
+          kolačićima, učitavaju se Google Analytics i Meta Pixel (Facebook/Instagram), koji mere
+          posete i uspešnost oglasa i mogu da postave kolačiće. Vaši podaci iz porudžbine im se ne
+          šalju.
         </p>
         <p>
           Ne prikupljamo podatke o platnim karticama (plaća se pouzećem), ne pravimo korisničke
@@ -101,10 +102,12 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>
-          Podatke o porudžbini čuvamo dok je to potrebno radi isporuke i eventualnih pitanja u
-          vezi sa porudžbinom. Posle toga ih brišemo, a možete i sami da tražite brisanje.
+          Podatke o porudžbini čuvamo dok je to potrebno radi isporuke i eventualnih pitanja u vezi
+          sa porudžbinom. Posle toga ih brišemo, a možete i sami da tražite brisanje.
         </li>
-        <li>Tehničke zapise o posetama čuvaju servisi na kojima je sajt, u rokovima koje oni određuju.</li>
+        <li>
+          Tehničke zapise o posetama čuvaju servisi na kojima je sajt, u rokovima koje oni određuju.
+        </li>
         <li>Korpa ostaje u vašem pregledaču dok je ne ispraznite ili ne obrišete podatke sajta.</li>
       </ul>
     ),
@@ -127,9 +130,9 @@ const sections: LegalSection[] = [
           Zahtev podnosite <ContactWays />. Odgovaramo najkasnije u roku od 30 dana.
         </p>
         <p>
-          Ako smatrate da podatke obrađujemo protivno zakonu, možete podneti pritužbu Povereniku
-          za informacije od javnog značaja i zaštitu podataka o ličnosti, Bulevar kralja
-          Aleksandra 15, 11120 Beograd,{" "}
+          Ako smatrate da podatke obrađujemo protivno zakonu, možete podneti pritužbu Povereniku za
+          informacije od javnog značaja i zaštitu podataka o ličnosti, Bulevar kralja Aleksandra 15,
+          11120 Beograd,{" "}
           <a href="https://www.poverenik.rs" target="_blank" rel="noopener noreferrer">
             www.poverenik.rs
           </a>
@@ -154,9 +157,9 @@ const sections: LegalSection[] = [
     title: "Kako čuvamo podatke",
     body: (
       <p>
-        Sajt koristi šifrovanu vezu (HTTPS). Podacima o porudžbinama može da pristupi samo
-        prodavac, preko naloga zaštićenog lozinkom. Nijedan sistem nije potpuno siguran; ako dođe
-        do povrede podataka koja može da ugrozi vaša prava, postupićemo kako zakon nalaže.
+        Sajt koristi šifrovanu vezu (HTTPS). Podacima o porudžbinama može da pristupi samo prodavac,
+        preko naloga zaštićenog lozinkom. Nijedan sistem nije potpuno siguran; ako dođe do povrede
+        podataka koja može da ugrozi vaša prava, postupićemo kako zakon nalaže.
       </p>
     ),
   },
@@ -164,9 +167,7 @@ const sections: LegalSection[] = [
     id: "izmene",
     title: "Izmene politike",
     body: (
-      <p>
-        Ako promenimo način obrade podataka, izmenićemo ovaj tekst i datum na vrhu stranice.
-      </p>
+      <p>Ako promenimo način obrade podataka, izmenićemo ovaj tekst i datum na vrhu stranice.</p>
     ),
   },
 ];

@@ -21,8 +21,8 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Kolačići su mali zapisi koje sajt čuva u vašem pregledaču. Isto važi i za srodne načine
-        čuvanja, kao što je lokalna memorija pregledača (localStorage), koju ovaj sajt koristi.
-        Ovde ih sve zovemo kolačići.
+        čuvanja, kao što je lokalna memorija pregledača (localStorage), koju ovaj sajt koristi. Ovde
+        ih sve zovemo kolačići.
       </p>
     ),
   },
@@ -33,8 +33,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           Sajt čuva samo ono što je neophodno da bi radio. Za to po zakonu nije potrebna vaša
-          saglasnost. Sajt nema oglase. Posete brojimo alatom Rampify koji ne koristi kolačiće i
-          ne šalje lične podatke. Google Analytics učitavamo samo uz vašu saglasnost (vidite niže).
+          saglasnost. Sajt nema oglase. Posete brojimo alatom Rampify koji ne koristi kolačiće i ne
+          šalje lične podatke. Google Analytics učitavamo samo uz vašu saglasnost (vidite niže).
         </p>
         <ul>
           <li>
@@ -56,14 +56,20 @@ const sections: LegalSection[] = [
   },
   {
     id: "trece-strane",
-    title: "Kolačići trećih strana (Google Analytics i Google mapa)",
+    title: "Kolačići trećih strana (Google Analytics, Meta Pixel i Google mapa)",
     body: (
       <>
         <p>
           <strong>Google Analytics</strong> (preko Google Tag Manager-a) meri koje se stranice
           posećuju i odakle dolaze posetioci. Google pri tome postavlja kolačiće i prima podatke o
-          poseti (na primer, IP adresu). Učitavamo ga <strong>samo ako izaberete „Prihvatam
-          sve”</strong>.
+          poseti (na primer, IP adresu). Učitavamo ga{" "}
+          <strong>samo ako izaberete „Prihvatam sve”</strong>.
+        </p>
+        <p>
+          <strong>Meta Pixel</strong> (Facebook/Instagram) meri posete, pregledane sadnice,
+          dodavanje u korpu i porudžbine, da bismo merili i prilagodili oglase. Meta pri tome
+          postavlja kolačiće i prima podatke o poseti. Podaci kupca (ime, adresa, telefon, mejl) se
+          ne šalju. Učitavamo ga <strong>samo ako izaberete „Prihvatam sve”</strong>.
         </p>
         <p>
           Na stranici Kontakt nalazi se <strong>Google mapa</strong>. Kada se mapa učita, Google

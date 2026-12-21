@@ -21,11 +21,11 @@ function contentSecurityPolicy(): string {
   const realtime = supabase ? ` ${supabase.replace(/^http/, "ws")}` : "";
   return [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com", // + Google Analytics (gtag.js)
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net", // + Google Analytics (gtag.js)
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:", // slike sadnica: Supabase Storage ili nalepljen spoljni link
     "font-src 'self' data:",
-    `connect-src 'self'${api}${realtime} https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com`, // Supabase + Google Analytics
+    `connect-src 'self'${api}${realtime} https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net`, // Supabase + Google Analytics
     "frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com", // mapa na stranici Kontakt + GTM pregled
     "object-src 'none'",
     "base-uri 'self'",
