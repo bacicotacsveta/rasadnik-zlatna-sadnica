@@ -55,6 +55,14 @@ const CartContext = createContext<Ctx | null>(null);
 
 const clampQty = (n: number) => Math.min(MAX_QTY, Math.max(1, Math.floor(n) || 1));
 
+/** Stavka korpe za merenje (GA4/Meta): id sadnice iz baze, isti kao u /meta-feed.xml. */
+export const cartItemForTracking = (i: CartItem) => ({
+  id: i.id,
+  name: i.name,
+  price: i.price,
+  qty: i.qty,
+});
+
 const fromPlant = (p: Plant): Omit<CartItem, "qty"> => ({
   id: p.id,
   slug: p.slug,
@@ -148,6 +156,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (open) void refresh();
   }, [open, refresh]);
 
+  // Merenje: otvaranje korpe (bočni panel) = view_cart.
+  useEffect(() => {
+    if (!open) return;
+    const list = itemsRef.current.filter((i) => i.available);
+    if (list.length) trackCommerce("view_cart", list.map(cartItemForTracking));
+  }, [open]);
+
   const add = useCallback((plant: Plant, qty = 1) => {
     if (!isPurchasable(plant)) return;
     setItems((prev) => {
@@ -161,7 +176,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     // Korpa se NE otvara sama — samo se menja broj na ikonici; otvara se klikom na korpu.
     trackCommerce("add_to_cart", [
       {
-        id: plant.slug,
+        id: plant.id,
         name: plant.name,
         category: plant.category.name,
         price: effectivePrice(plant),
@@ -171,10 +186,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setQty = useCallback((id: string, qty: number) => {
-    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, qty: clampQty(qty) } : i)));
+    const before = itemsRef.current.find((i) => i.id === id);
+    const next = clampQty(qty);
+    if (before && next !== before.qty)
+      trackCommerce(next > before.qty ? "add_to_cart" : "remove_from_cart", [
+        { ...cartItemForTracking(before), qty: Math.abs(next - before.qty) },
+      ]);
+    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, qty: next } : i)));
   }, []);
 
-  const remove = useCallback((id: string) => setItems((p) => p.filter((i) => i.id !== id)), []);
+  const remove = useCallback((id: string) => {
+    const before = itemsRef.current.find((i) => i.id === id);
+    if (before) trackCommerce("remove_from_cart", [cartItemForTracking(before)]);
+    setItems((p) => p.filter((i) => i.id !== id));
+  }, []);
   const clear = useCallback(() => setItems([]), []);
 
   const value = useMemo<Ctx>(() => {

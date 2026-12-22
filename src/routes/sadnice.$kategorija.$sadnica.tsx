@@ -145,7 +145,10 @@ function Description({ text }: { text: string }) {
             <table className="w-full border-collapse text-left text-[0.92rem]">
               <tbody>
                 {b.rows.map((row, r) => (
-                  <tr key={r} className={cn("border-b border-border last:border-0", r === 0 && "bg-muted/60")}>
+                  <tr
+                    key={r}
+                    className={cn("border-b border-border last:border-0", r === 0 && "bg-muted/60")}
+                  >
                     {row.map((cell, k) =>
                       r === 0 || k === 0 ? (
                         <th
@@ -175,11 +178,15 @@ function Description({ text }: { text: string }) {
                   key={k}
                   className="flex gap-2.5 rounded-2xl border border-border bg-card px-4 py-3 text-[0.95rem]"
                 >
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime"
+                  />
                   <span>
                     {!it.includes("**") && label && rest.length > 0 && label.length < 48 ? (
                       <>
-                        <span className="font-semibold text-foreground">{label}:</span> {rest.join(": ")}
+                        <span className="font-semibold text-foreground">{label}:</span>{" "}
+                        {rest.join(": ")}
                       </>
                     ) : (
                       <Inline text={it} />
@@ -208,7 +215,7 @@ function ProductPage() {
 
   useEffect(() => {
     trackCommerce("view_item", [
-      { id: p.slug, name: p.name, category: p.category.name, price: effectivePrice(p) },
+      { id: p.id, name: p.name, category: p.category.name, price: effectivePrice(p) },
     ]);
     // samo pri promeni sadnice
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -278,7 +285,10 @@ function ProductPage() {
                 )}
                 <a
                   href={site.phoneHref}
-                  className={cn(btn({ variant: isOnRequest(p) ? "amber" : "outline" }), "mt-3 w-full")}
+                  className={cn(
+                    btn({ variant: isOnRequest(p) ? "amber" : "outline" }),
+                    "mt-3 w-full",
+                  )}
                 >
                   <Phone className="h-4 w-4" />
                   Pitajte kalemara: {site.phone}

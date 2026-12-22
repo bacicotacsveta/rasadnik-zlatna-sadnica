@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShoppingBag } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { MIN_ORDER_TOTAL } from "@/config/shop";
+import { trackCommerce } from "@/lib/analytics";
 import { formatPrice } from "@/lib/catalog";
-import { useCart } from "@/lib/cart";
+import { cartItemForTracking, useCart } from "@/lib/cart";
 import { pageHead } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/Blocks";
 import { CartLine, CartSummary } from "@/components/site/Cart";
@@ -31,6 +32,15 @@ function Korpa() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  // Merenje: pregled stranice korpe (view_cart), jednom kad se korpa učita.
+  const cartTracked = useRef(false);
+  useEffect(() => {
+    const list = items.filter((i) => i.available);
+    if (!loaded || cartTracked.current || !list.length) return;
+    cartTracked.current = true;
+    trackCommerce("view_cart", list.map(cartItemForTracking));
+  }, [loaded, items]);
 
   return (
     <section className="container-x pt-8 pb-20">

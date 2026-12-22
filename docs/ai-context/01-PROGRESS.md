@@ -143,3 +143,8 @@ Pravilo: jedna faza po jedna; na sledeću se prelazi tek kad vlasnik potvrdi.
 - ID `2557854641372514` u `src/config/site.ts` (metaPixelId). Učitava ga `src/components/site/Analytics.tsx` samo uz „Prihvatam sve"; PageView pri svakoj promeni stranice.
 - Događaji iz `trackCommerce` (`src/lib/analytics.ts`): ViewContent, AddToCart, InitiateCheckout, Purchase (eventID order-<broj>); content_ids = id sadnice = g:id u /meta-feed.xml.
 - CSP: connect.facebook.net i www.facebook.com dodati u netlify.toml i security-headers.ts.
+
+## GA4 e-commerce događaji (dopuna)
+- view_item, add_to_cart (i povećanje količine), remove_from_cart (izbacivanje i smanjenje količine), view_cart (bočna korpa i /korpa), begin_checkout, purchase.
+- item_id je sada id sadnice iz baze (ranije slug) — isti kao g:id u /meta-feed.xml i Meta content_ids.
+- Napuštena korpa se gleda u GA4 (Explore → Funnel: add_to_cart → begin_checkout → purchase), ne šalje se poseban događaj.

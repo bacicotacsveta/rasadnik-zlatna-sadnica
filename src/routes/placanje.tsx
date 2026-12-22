@@ -45,7 +45,10 @@ const schema = z.object({
     .string()
     .trim()
     .max(254, "Email adresa je predugačka")
-    .refine((v) => v === "" || z.string().email().safeParse(v).success, "Unesite ispravnu email adresu"),
+    .refine(
+      (v) => v === "" || z.string().email().safeParse(v).success,
+      "Unesite ispravnu email adresu",
+    ),
   address: z.string().trim().min(1, "Unesite adresu").max(120, "Adresa je predugačka"),
   city: z.string().trim().min(1, "Unesite grad").max(80, "Naziv grada je predugačak"),
   postalCode: z
@@ -126,7 +129,7 @@ function Placanje() {
   const availableTotal = available.reduce((sum, item) => sum + item.price * item.qty, 0);
   const belowMinimum = availableTotal > 0 && availableTotal < MIN_ORDER_TOTAL;
   const gaItems = () =>
-    available.map((i) => ({ id: i.slug, name: i.name, price: i.price, qty: i.qty }));
+    available.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty }));
 
   // Merenje: početak plaćanja, jednom po otvaranju stranice (kad je korpa učitana).
   const checkoutTracked = useRef(false);

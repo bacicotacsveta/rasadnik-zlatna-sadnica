@@ -34,16 +34,23 @@ const gaItem = (it: Item) => ({
 const value = (items: Item[]) =>
   items.reduce((sum, it) => sum + (it.price ?? 0) * (it.qty ?? 1), 0);
 
-/** GA4 e-commerce događaji: view_item, add_to_cart, begin_checkout, purchase. */
+/**
+ * GA4 e-commerce događaji (preporučena imena, rade i kroz GTM). item_id = id sadnice iz baze
+ * (isti kao g:id u /meta-feed.xml i content_ids za Meta Pixel).
+ */
+export type CommerceEvent =
+  "view_item" | "add_to_cart" | "remove_from_cart" | "view_cart" | "begin_checkout" | "purchase";
+
 export function trackCommerce(
-  event: "view_item" | "add_to_cart" | "begin_checkout" | "purchase",
+  event: CommerceEvent,
   items: Item[],
   extra: Record<string, unknown> = {},
 ): void {
   track(event, { currency: "RSD", value: value(items), items: items.map(gaItem), ...extra });
-  trackMeta(event, items, extra);
+  if (event in META_EVENTS) trackMeta(event as keyof typeof META_EVENTS, items, extra);
 }
 
+// Meta nema standardne događaje za izbacivanje iz korpe i pregled korpe — ti idu samo u GA4.
 const META_EVENTS = {
   view_item: "ViewContent",
   add_to_cart: "AddToCart",

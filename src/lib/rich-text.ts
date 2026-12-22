@@ -21,7 +21,10 @@ export function parseRichText(text: string): RichBlock[] {
     .filter(Boolean)
     .flatMap((b): RichBlock[] => {
       if (b.startsWith("## ")) return [{ type: "h", text: b.slice(3).replace(/\*\*/g, "").trim() }];
-      const lines = b.split("\n").map((l) => l.trim()).filter(Boolean);
+      const lines = b
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
       if (lines.every((l) => ROW.test(l)))
         return [
           {
@@ -54,7 +57,14 @@ export function plainText(text: string): string {
     .replace(/^##\s+/gm, "")
     .replace(/^\s*(?:•|-|\*)\s+/gm, "")
     .replace(/\*\*/g, "")
-    .replace(/^\|(.*)\|$/gm, (_, r: string) => r.split("|").map((c) => c.trim()).join(": ") + ".")
+    .replace(
+      /^\|(.*)\|$/gm,
+      (_, r: string) =>
+        r
+          .split("|")
+          .map((c) => c.trim())
+          .join(": ") + ".",
+    )
     .replace(/\s+/g, " ")
     .trim();
 }
