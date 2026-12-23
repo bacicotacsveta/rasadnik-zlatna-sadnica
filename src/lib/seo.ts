@@ -202,14 +202,27 @@ export const returnPolicyLd = {
 /**
  * Dostava: kurirska služba, cela Srbija. Rok „najčešće do 5 radnih dana" (sa
  * /informacije-o-dostavi) je ovde podeljen na pripremu (pošiljke idu dva puta nedeljno → 0–3
- * dana) i prevoz (1–2 dana). `shippingRate` se NAMERNO ne navodi: cena dostave nije fiksna i
- * nije uračunata u cenu sadnice.
+ * dana) i prevoz (1–2 dana). `shippingRate` = standardni paket (~700 RSD, sa
+ * /informacije-o-dostavi); Google Merchant traži to polje.
  */
+export const SHIPPING_RATE_RSD = 700;
 export const shippingDetailsLd = {
   "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: SHIPPING_RATE_RSD, currency: "RSD" },
   shippingDestination: { "@type": "DefinedRegion", addressCountry: "RS" },
   deliveryTime: {
     "@type": "ShippingDeliveryTime",
+    businessDays: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+      ],
+    },
+    cutoffTime: "12:00:00+01:00",
     handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 3, unitCode: "DAY" },
     transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
   },
@@ -422,8 +435,9 @@ const availability = (s: Plant["stock_status"]) =>
       : "https://schema.org/InStock";
 
 /**
- * Product + Offer. „Cena na upit" nema Offer (nema izmišljene cene 0). Nema `priceValidUntil`
- * (akcije nemaju datum kraja), ni ocena/recenzija (na sajtu ih nema).
+ * Product + Offer. „Cena na upit" nema Offer (nema izmišljene cene 0). NAMERNO nema
+ * `review`/`aggregateRating`: na sajtu nema stvarnih recenzija, a izmišljene ocene krše Google
+ * smernice (ručna kazna). Upozorenje u Search Console za njih je „manje kritično" i bezopasno.
  */
 export function productLd(p: Plant, path: string): Record<string, unknown> {
   const url = absoluteUrl(path);
@@ -446,6 +460,9 @@ export function productLd(p: Plant, path: string): Record<string, unknown> {
       url,
       price,
       priceCurrency: "RSD",
+      // Google preporučuje datum važenja cene; cena važi do kraja sledeće godine (obnavlja se
+      // pri svakom buildu).
+      priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
       // Na akciji: redovna (precrtana) cena, da je i šema ista kao ono što kupac vidi.
       ...(isOnSale(p)
         ? {

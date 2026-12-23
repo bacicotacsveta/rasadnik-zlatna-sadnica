@@ -142,3 +142,8 @@ Sve iznad ovog odeljka je istorija prethodnog klijenta. Važeći dokumenti: `doc
 - Keš zaglavlja za slike generiše `scripts/prerender.mjs` u `dist/_headers`.
 - Meta opis početne 144 znaka, reči iz H1 u tekstu, uklonjen duplikat teksta u footeru, nazivi u karticama `<p>` umesto `<h3>`.
 - Ostaje vlasniku: domen (non-www kao primarni), GA ID u `site.gaId`, Search Console/Bing, backlinkovi, `npm run indexnow` kad domen proradi.
+
+## Structured data – Search Console (dec 2026)
+
+- `shippingRate` (700 RSD, standardni paket) + `businessDays`/`cutoffTime` dodati u `shippingDetailsLd`; `priceValidUntil` = kraj sledeće godine.
+- `review`/`aggregateRating` NAMERNO nema (nema stvarnih recenzija; lažne ocene = ručna kazna). Upozorenje je „manje kritično“ i ignoriše se.
