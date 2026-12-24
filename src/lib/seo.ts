@@ -463,6 +463,8 @@ export function productLd(p: Plant, path: string): Record<string, unknown> {
       // Google preporučuje datum važenja cene; cena važi do kraja sledeće godine (obnavlja se
       // pri svakom buildu).
       priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
+      // Od kada ponuda važi: datum kad je sadnica dodata u katalog.
+      ...(p.created_at ? { validFrom: p.created_at.slice(0, 10) } : {}),
       // Na akciji: redovna (precrtana) cena, da je i šema ista kao ono što kupac vidi.
       ...(isOnSale(p)
         ? {

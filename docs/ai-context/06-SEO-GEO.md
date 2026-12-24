@@ -147,3 +147,6 @@ Sve iznad ovog odeljka je istorija prethodnog klijenta. Važeći dokumenti: `doc
 
 - `shippingRate` (700 RSD, standardni paket) + `businessDays`/`cutoffTime` dodati u `shippingDetailsLd`; `priceValidUntil` = kraj sledeće godine.
 - `review`/`aggregateRating` NAMERNO nema (nema stvarnih recenzija; lažne ocene = ručna kazna). Upozorenje je „manje kritično“ i ignoriše se.
+- `validFrom` (datum `created_at`) dodat u Offer (dec 2026).
+- „Popisano – trenutno nije indeksirano“ (74 str.) posle pokretanja sajta: tehnički sve OK (index, canonical, sitemap). Ne menjati kod zbog toga — rešava vreme + linkovi spolja.
+- `/sadnice/stare-sorte-voca` je prazna kategorija → noindex NAMERNO; nestaje kad se dodaju sadnice.
