@@ -1,11 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, LayoutGrid, Percent, X } from "lucide-react";
+import { ChevronRight, LayoutGrid, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useCategories } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
-import { AllIcon, CategoryIcon } from "./CategoryIcon";
 import { CategorySidebar } from "./CategorySidebar";
 
 /**
@@ -42,12 +41,13 @@ function CategoryRibbon() {
   const categories = useCategories();
   const pathname = useRouterState({ select: (st) => st.location.pathname });
   const active = pathname.startsWith("/sadnice/") ? pathname.split("/")[2] : undefined;
-  const activeRoot =
-    categories.find((c) => c.slug === active || c.children.some((s) => s.slug === active))?.slug;
+  const activeRoot = categories.find(
+    (c) => c.slug === active || c.children.some((s) => s.slug === active),
+  )?.slug;
   const onSale = pathname.startsWith("/akcija");
   const onAll = pathname.startsWith("/svi-artikli");
   const tile =
-    "group flex h-full min-h-16 items-center gap-3 rounded-2xl border p-2.5 pr-3 text-left transition-all hover:-translate-y-0.5 hover:shadow-md";
+    "group flex h-full min-h-16 flex-col justify-center rounded-2xl border px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:shadow-md";
 
   return (
     <nav aria-label="Kategorije prodavnice" className="border-b border-border bg-paper/60">
@@ -63,9 +63,6 @@ function CategoryRibbon() {
                 onSale && "ring-2 ring-plum ring-offset-2 ring-offset-background",
               )}
             >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/15">
-                <Percent className="h-5 w-5" aria-hidden="true" />
-              </span>
               <span className="min-w-0">
                 <span className="block text-sm font-bold leading-tight">Akcija</span>
                 <span className="block text-xs opacity-75">Sadnice na akciji</span>
@@ -83,17 +80,11 @@ function CategoryRibbon() {
                   : "border-border bg-card hover:border-lime",
               )}
             >
-              <span
-                className={cn(
-                  "grid h-11 w-11 shrink-0 place-items-center rounded-xl",
-                  onAll ? "bg-white/15" : "bg-lime/15 text-olive",
-                )}
-              >
-                <LayoutGrid className="h-5 w-5" aria-hidden="true" />
-              </span>
               <span className="min-w-0">
                 <span className="block text-sm font-bold leading-tight">Svi proizvodi</span>
-                <span className={cn("block text-xs", onAll ? "opacity-75" : "text-muted-foreground")}>
+                <span
+                  className={cn("block text-xs", onAll ? "opacity-75" : "text-muted-foreground")}
+                >
                   {categories.reduce((s, c) => s + c.plantCount, 0)} sadnica
                 </span>
               </span>
@@ -116,18 +107,15 @@ function CategoryRibbon() {
                         : "border-border bg-card hover:border-lime",
                     )}
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white">
-                      <CategoryIcon
-                        slug={c.slug}
-                        className="h-full w-full rounded-none! ring-0! text-spruce"
-                      />
-                    </span>
                     <span className="min-w-0">
                       <span className="line-clamp-2 block text-sm font-bold leading-tight">
                         {c.name}
                       </span>
                       <span
-                        className={cn("block text-xs", on ? "text-white/70" : "text-muted-foreground")}
+                        className={cn(
+                          "block text-xs",
+                          on ? "text-white/70" : "text-muted-foreground",
+                        )}
                       >
                         {c.plantCount} sadnica
                       </span>
@@ -203,24 +191,23 @@ export function CategoriesSheet({ compact }: { compact?: boolean }) {
           <span className="sr-only sm:hidden">Sve kategorije</span>
         </button>
       ) : (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        className="mt-4 flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-2.5 pr-4 text-left shadow-soft transition-colors active:bg-muted lg:hidden"
-      >
-        <AllIcon className="h-11 w-11 shrink-0 rounded-xl! ring-0!" />
-        <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-bold leading-tight">Sve kategorije</span>
-          <span className="block text-xs text-muted-foreground">
-            Voćne, ukrasne, ruže i još mnogo toga
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          className="mt-4 flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-4 text-left shadow-soft transition-colors active:bg-muted lg:hidden"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-bold leading-tight">Sve kategorije</span>
+            <span className="block text-xs text-muted-foreground">
+              Voćne, ukrasne, ruže i još mnogo toga
+            </span>
           </span>
-        </span>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-spruce text-spruce-foreground">
-          <ChevronRight className="h-4 w-4" aria-hidden="true" />
-        </span>
-      </button>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-spruce text-spruce-foreground">
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </button>
       )}
       {mounted &&
         createPortal(

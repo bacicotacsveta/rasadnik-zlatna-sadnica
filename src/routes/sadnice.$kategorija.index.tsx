@@ -22,7 +22,6 @@ import { savetiBySlug } from "@/data/saveti";
 import { Breadcrumbs } from "@/components/site/Blocks";
 import { ProductCard } from "@/components/site/ProductCard";
 import { ShopLayout } from "@/components/site/ShopLayout";
-import { CategoryIcon } from "@/components/site/CategoryIcon";
 import { cn } from "@/lib/utils";
 
 type Sort = "new" | "az" | "price";
@@ -148,18 +147,26 @@ function CategoryPage() {
           </div>
           <dl className="grid max-w-md grid-cols-3 gap-2 text-center sm:gap-3">
             <div className="rounded-2xl bg-white/10 px-1.5 py-3 sm:p-3">
-              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">Sorti</dt>
+              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">
+                Sorti
+              </dt>
               <dd className="font-serif text-3xl font-extrabold text-lime">{plants.length}</dd>
             </div>
             <div className="rounded-2xl bg-white/10 px-1.5 py-3 sm:p-3">
-              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">Od</dt>
+              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">
+                Od
+              </dt>
               <dd className="whitespace-nowrap font-serif text-[clamp(0.85rem,4vw,1.25rem)] font-extrabold leading-9 sm:text-xl">
                 {minPrice ? `${minPrice} RSD` : "—"}
               </dd>
             </div>
             <div className="rounded-2xl bg-white/10 px-1.5 py-3 sm:p-3">
-              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">Plaćanje</dt>
-              <dd className="whitespace-nowrap font-serif text-[clamp(0.85rem,4vw,1.25rem)] font-extrabold leading-9 sm:text-xl">pouzećem</dd>
+              <dt className="text-[0.65rem] uppercase tracking-wider text-white/60 sm:tracking-widest">
+                Plaćanje
+              </dt>
+              <dd className="whitespace-nowrap font-serif text-[clamp(0.85rem,4vw,1.25rem)] font-extrabold leading-9 sm:text-xl">
+                pouzećem
+              </dd>
             </div>
           </dl>
         </div>
@@ -174,9 +181,6 @@ function CategoryPage() {
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover lg:rounded-l-[2rem]"
           />
-          <span className="absolute bottom-4 left-4 grid h-16 w-16 place-items-center overflow-hidden rounded-2xl bg-white shadow-lg">
-            <CategoryIcon slug={c.slug} className="h-full w-full rounded-none! ring-0! text-spruce" strokeWidth={1.5} />
-          </span>
         </div>
       </section>
 
@@ -185,7 +189,10 @@ function CategoryPage() {
           <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
             Izaberite vrstu
           </h2>
-          <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-label="Podkategorije">
+          <ul
+            className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+            aria-label="Podkategorije"
+          >
             {c.children.map((sub, i) => (
               <li key={sub.id}>
                 <Link
@@ -193,15 +200,12 @@ function CategoryPage() {
                   params={{ kategorija: sub.slug }}
                   className="group flex h-full items-center justify-between gap-2 rounded-2xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-lime hover:shadow-md"
                 >
-                  <span className="flex min-w-0 items-center gap-3">
-                    <CategoryIcon slug={sub.slug} className="h-10 w-10 shrink-0" aria-hidden="true" />
-                    <span className="min-w-0">
-                      <span className="block text-xs font-bold text-muted-foreground">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="block font-serif text-lg font-bold leading-tight">
-                        {sub.name.replace(/^Sadnic[ae] /, "")}
-                      </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-bold text-muted-foreground">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="block font-serif text-lg font-bold leading-tight">
+                      {sub.name.replace(/^Sadnic[ae] /, "")}
                     </span>
                   </span>
                   <span className="grid h-9 min-w-9 place-items-center rounded-full bg-lime/15 px-2 text-sm font-bold text-olive group-hover:bg-lime group-hover:text-bark">
@@ -320,7 +324,9 @@ function CategoryPage() {
                         params={{ slug: s.slug }}
                         className="inline-flex items-start gap-2 hover:text-lime"
                       >
-                        <span aria-hidden="true" className="text-lime">→</span>
+                        <span aria-hidden="true" className="text-lime">
+                          →
+                        </span>
                         {s.title}
                       </Link>
                     </li>
@@ -382,11 +388,8 @@ function CategoryPage() {
                 <Link
                   to="/sadnice/$kategorija"
                   params={{ kategorija: x.slug }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card pl-2.5 pr-4 text-sm font-semibold hover:border-amber"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold hover:border-amber"
                 >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-muted">
-                    <CategoryIcon slug={x.slug} className="h-4 w-4" aria-hidden="true" />
-                  </span>
                   {x.name}
                   <span className="font-normal text-muted-foreground">({x.plantCount})</span>
                 </Link>

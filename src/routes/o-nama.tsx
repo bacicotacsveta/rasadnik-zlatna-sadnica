@@ -4,7 +4,6 @@ import { useCategories } from "@/lib/catalog";
 import { site } from "@/config/site";
 import { pageHead, breadcrumbLd, webPageLd, ORG_ID } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/Blocks";
-import { CategoryIcon } from "@/components/site/CategoryIcon";
 import { Reveal } from "@/components/site/Reveal";
 import { btn } from "@/components/site/buttons";
 
@@ -61,11 +60,21 @@ const journey = [
 const promises: [string, string][] = [
   ["Sorta kakvu naručite", "Ako neke sorte nema, kažemo vam pre slanja — bez zamene bez pitanja."],
   ["Savet pre kupovine", "Pomažemo da izaberete sortu za vašu parcelu, dvorište ili terasu."],
-  ["Cene i za veće količine", "Maloprodaja, veleprodaja i proizvodnja sadnog materijala po dogovoru."],
-  ["Reklamacija bez natezanja", "Oštećenja iz transporta menjamo novom sadnicom ili vraćamo novac."],
+  [
+    "Cene i za veće količine",
+    "Maloprodaja, veleprodaja i proizvodnja sadnog materijala po dogovoru.",
+  ],
+  [
+    "Reklamacija bez natezanja",
+    "Oštećenja iz transporta menjamo novom sadnicom ili vraćamo novac.",
+  ],
 ];
 
-const ring = ["border-lime hover:bg-lime", "border-spruce hover:bg-spruce hover:text-white", "border-plum hover:bg-plum hover:text-white"];
+const ring = [
+  "border-lime hover:bg-lime",
+  "border-spruce hover:bg-spruce hover:text-white",
+  "border-plum hover:bg-plum hover:text-white",
+];
 
 function About() {
   const categories = useCategories();
@@ -166,9 +175,8 @@ function About() {
               <Link
                 to="/sadnice/$kategorija"
                 params={{ kategorija: c.slug }}
-                className={`inline-flex min-h-24 items-center gap-4 rounded-full border-2 py-2 pl-3 pr-6 font-serif text-lg font-bold transition-colors ${ring[i % 3]}`}
+                className={`inline-flex min-h-14 items-center gap-3 rounded-full border-2 px-6 py-2 font-serif text-lg font-bold transition-colors ${ring[i % 3]}`}
               >
-                <CategoryIcon slug={c.slug} className="h-20 w-20 shrink-0" aria-hidden="true" />
                 {c.name}
                 <span className="font-sans text-sm font-semibold opacity-60">{c.plantCount}</span>
               </Link>

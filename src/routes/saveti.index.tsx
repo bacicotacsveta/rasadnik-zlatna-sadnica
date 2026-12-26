@@ -4,7 +4,6 @@ import { saveti, type Savet } from "@/data/saveti";
 import { site } from "@/config/site";
 import { pageHead, breadcrumbLd } from "@/lib/seo";
 import { Breadcrumbs, CtaBanner } from "@/components/site/Blocks";
-import { CategoryIcon } from "@/components/site/CategoryIcon";
 
 export const Route = createFileRoute("/saveti/")({
   head: () =>
@@ -89,15 +88,14 @@ function SavetiIndex() {
                 <Link
                   to="/saveti/$slug"
                   params={{ slug: s.slug }}
-                  className="group grid grid-cols-[auto_1fr_auto] items-start gap-4 py-7 sm:gap-6"
+                  className="group grid grid-cols-[3.5rem_1fr_auto] items-start gap-4 py-7 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-6"
                 >
-                  <CategoryIcon
-                    slug={s.categories[0] ?? "sadnice-voca"}
-                    className="h-14 w-14 bg-paper! sm:h-16 sm:w-16"
-                  />
+                  <span className="font-serif text-4xl leading-none text-lime tabular-nums sm:text-5xl">
+                    {String(i + 2).padStart(2, "0")}
+                  </span>
                   <span>
                     <span className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-olive">
-                      <span className="tabular-nums">{String(i + 2).padStart(2, "0")}</span>
+                      <span>{s.short}</span>
                       <span className="h-px w-6 bg-border" aria-hidden="true" />
                       <span className="text-muted-foreground">{readTime(s)} min</span>
                     </span>
