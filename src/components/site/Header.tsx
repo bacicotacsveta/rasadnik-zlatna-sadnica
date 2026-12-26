@@ -7,8 +7,8 @@ import { useCart } from "@/lib/cart";
 import { site } from "@/config/site";
 import { MIN_ORDER_TOTAL } from "@/config/shop";
 import { mainNav } from "@/site-routes";
-import { CategorySidebar } from "./CategorySidebar";
 import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
 import { cn } from "@/lib/utils";
 
 function SearchBox({
@@ -76,7 +76,9 @@ function CartButton() {
           </span>
         )}
       </span>
-      <span className="hidden text-sm font-bold tabular-nums sm:block">{formatPrice(subtotal)}</span>
+      <span className="hidden text-sm font-bold tabular-nums sm:block">
+        {formatPrice(subtotal)}
+      </span>
     </button>
   );
 }
@@ -181,7 +183,9 @@ export function Header() {
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         />
                       )}
-                      <span className="relative">{n.label === "Proizvodi na akciji" ? "Akcija" : n.label}</span>
+                      <span className="relative">
+                        {n.label === "Proizvodi na akciji" ? "Akcija" : n.label}
+                      </span>
                       {sale && !isActive && (
                         <span className="relative h-1.5 w-1.5 animate-pulse rounded-full bg-plum" />
                       )}
@@ -229,88 +233,7 @@ export function Header() {
       </header>
 
       {/* Mobilni meni: kategorije + stranice */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 z-[60] lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <button
-              type="button"
-              aria-label="Zatvori meni"
-              onClick={() => setOpen(false)}
-              className="absolute inset-0 bg-bark/50 backdrop-blur-sm"
-            />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Meni"
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-              className="absolute inset-y-0 left-0 flex w-[min(22rem,88vw)] flex-col overflow-y-auto rounded-r-[2rem] bg-background safe-bottom"
-            >
-              <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                <Logo />
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="grid h-11 w-11 place-items-center rounded-full border border-border"
-                  aria-label="Zatvori meni"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <div className="p-4">
-                <SearchBox id="pretraga-m" onDone={() => setOpen(false)} className="mb-4" />
-                <ul className="flex flex-wrap gap-2">
-                  {mainNav.map((n) => (
-                    <li key={n.to}>
-                      <Link
-                        to={n.to}
-                        onClick={() => setOpen(false)}
-                        className={cn(
-                          "inline-flex min-h-10 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold transition-colors",
-                          "sale" in n && n.sale && "border-plum bg-plum text-plum-foreground",
-                        )}
-                        activeOptions={{ exact: n.to === "/" }}
-                        activeProps={{ className: "!border-spruce !bg-spruce !text-spruce-foreground" }}
-                      >
-                        {n.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex items-center gap-3 px-1">
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-lime/20 text-olive">
-                    <Sprout className="h-4 w-4" />
-                  </span>
-                  <p className="font-serif text-lg font-bold">Kategorije</p>
-                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
-                </div>
-                <div className="mt-3">
-                  <CategorySidebar bare onNavigate={() => setOpen(false)} />
-                </div>
-                <a
-                  href={site.phoneHref}
-                  className="mt-5 flex items-center gap-3 rounded-3xl bg-indigo p-4 text-white"
-                >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-lime text-bark">
-                    <Phone className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block text-xs text-white/70">Savet ili porudžbina</span>
-                    <span className="block font-serif text-lg font-bold">{site.phone}</span>
-                  </span>
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{open && <MobileMenu onClose={() => setOpen(false)} />}</AnimatePresence>
     </>
   );
 }

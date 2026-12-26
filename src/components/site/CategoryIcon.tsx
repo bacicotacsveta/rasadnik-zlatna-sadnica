@@ -367,6 +367,46 @@ const PHOTO_ALIASES: Record<string, string> = {
   "stare-sorte-dunje": "sadnice-dunje",
 };
 
+// Nove ikonice (dec 2026): original u public/ikonice/zlatna-sadnica-ikonice/ (1024 px), na sajtu
+// se koristi smanjena kopija iz public/ikonice/nove/ (256 px). Imaju prednost nad starim.
+const NEW_ICONS = new Set([
+  "akcija",
+  "bastensko-cvece",
+  "bobicasto-i-jagodicasto-voce",
+  "cetinari",
+  "ruze-cajevke",
+  "ruze-polijante",
+  "ruze-puzavice",
+  "ruze-stablasice",
+  "sadnice-badema",
+  "sadnice-breskve",
+  "sadnice-dunje",
+  "sadnice-jabuke",
+  "sadnice-kajsije",
+  "sadnice-kruske",
+  "sadnice-lesnika",
+  "sadnice-musmule",
+  "sadnice-nektarine",
+  "sadnice-oraha",
+  "sadnice-ruza",
+  "sadnice-sljive",
+  "sadnice-tresnje",
+  "sadnice-vinove-loze",
+  "sadnice-visnje",
+  "sadnice-voca",
+  "stare-sorte-voca",
+  "stone-sorte-vinove-loze",
+  "stubasto-i-mini-voce",
+  "svi-proizvodi",
+  "tropsko-i-egzoticno-voce",
+  "ukrasno-drvece",
+  "vinske-sorte-vinove-loze",
+  "zacinsko-bilje",
+]);
+
+const iconSrc = (name: string) =>
+  NEW_ICONS.has(name) ? `/ikonice/nove/${name}.webp` : `/ikonice/${name}.webp`;
+
 // „sadnice-vinove-loze" → „Sadnice vinove loze" (alt tekst ikonice).
 const readable = (name: string) =>
   (name.charAt(0).toUpperCase() + name.slice(1)).replace(/-/g, " ");
@@ -374,7 +414,7 @@ const readable = (name: string) =>
 function PhotoIcon({ name, className }: { name: string; className?: string | undefined }) {
   return (
     <img
-      src={`/ikonice/${name}.webp`}
+      src={iconSrc(name)}
       alt={readable(name)}
       aria-hidden="true"
       width={128}
@@ -397,6 +437,6 @@ export const AllIcon = ({ className }: { className?: string }) => (
   <PhotoIcon name="svi-proizvodi" className={className} />
 );
 
-export const SaleIcon = (props: LucideProps) => (
-  <BadgePercent aria-hidden="true" focusable="false" strokeWidth={STROKE} {...props} />
+export const SaleIcon = ({ className }: { className?: string }) => (
+  <PhotoIcon name="akcija" className={className} />
 );

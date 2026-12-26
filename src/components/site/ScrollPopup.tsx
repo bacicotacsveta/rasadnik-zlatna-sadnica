@@ -128,48 +128,67 @@ export function ScrollPopup() {
         <motion.aside
           role="status"
           aria-live="polite"
-          initial={{ opacity: 0, x: -32, y: 16, rotate: -2 }}
-          animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
-          exit={{ opacity: 0, x: -24, transition: { duration: 0.2 } }}
-          transition={{ type: "spring", stiffness: 260, damping: 24 }}
-          className="popup fixed inset-x-4 bottom-4 z-[55] overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-lift sm:right-auto sm:w-[24rem]"
+          initial={{ opacity: 0, y: 40, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 24, scale: 0.98, transition: { duration: 0.2 } }}
+          transition={{ type: "spring", stiffness: 280, damping: 26 }}
+          className="popup fixed inset-x-3 bottom-3 z-[55] overflow-hidden rounded-[1.75rem] bg-card text-card-foreground shadow-lift ring-1 ring-black/5 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[22rem]"
         >
-          <button
-            type="button"
-            onClick={dismiss}
-            aria-label="Zatvori obaveštenje"
-            className="absolute right-2 top-2 grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            <X className="h-4 w-4" />
-          </button>
-          <div className="flex gap-4 p-5 pr-12">
-            <motion.span
-              initial={{ scale: 0.6, rotate: -12 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 14, delay: 0.15 }}
-              className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-2xl", promo.tile)}
+          {/* Obojeno zaglavlje sa velikom ikonicom u pozadini. */}
+          <div className={cn("relative overflow-hidden px-5 pb-5 pt-4", promo.tile)}>
+            <promo.icon
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-5 -top-4 h-32 w-32 rotate-12 opacity-15"
+            />
+            <div className="relative flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wider backdrop-blur-sm">
+                <promo.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {promo.label}
+              </span>
+              <button
+                type="button"
+                onClick={dismiss}
+                aria-label="Zatvori obaveštenje"
+                className="-mr-2 grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-white/15"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.3 }}
+              className="relative mt-3 font-serif text-2xl leading-tight"
             >
-              <promo.icon className="h-6 w-6" aria-hidden="true" />
-            </motion.span>
-            <div className="min-w-0">
-              <p className="eyebrow text-[0.65rem] text-muted-foreground">{promo.label}</p>
-              <p className="mt-1 font-serif text-xl leading-tight">{promo.title}</p>
-              <p className="mt-1.5 text-sm text-muted-foreground">{promo.text}</p>
+              {promo.title}
+            </motion.p>
+          </div>
+
+          <div className="p-5">
+            <p className="text-sm leading-relaxed text-muted-foreground">{promo.text}</p>
+            <div className="mt-4 flex items-center gap-2">
               <Link
                 to={promo.to}
                 onClick={() => setPromo(null)}
-                className={cn(btn({ variant: "spruce", size: "sm" }), "mt-4")}
+                className={cn(btn({ variant: "spruce", size: "sm" }), "flex-1 justify-center")}
               >
                 {promo.cta}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
               </Link>
+              <button
+                type="button"
+                onClick={dismiss}
+                className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                Ne sada
+              </button>
             </div>
           </div>
           {timed && (
             <span
               aria-hidden="true"
               onAnimationEnd={() => setPromo(null)}
-              className={cn("popup-timer block h-1 w-full", promo.bar)}
+              className={cn("popup-timer block h-1 w-full opacity-70", promo.bar)}
             />
           )}
         </motion.aside>

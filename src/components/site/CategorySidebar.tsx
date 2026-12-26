@@ -52,9 +52,7 @@ export function CategorySidebar({
             className="flex min-h-12 items-center gap-3 rounded-2xl bg-plum/8 px-2 py-1.5 font-bold text-plum transition-colors hover:bg-plum/15"
             activeProps={{ className: "bg-plum! text-plum-foreground!" }}
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-plum text-plum-foreground">
-              <SaleIcon className="h-5 w-5" />
-            </span>
+            <SaleIcon className="h-10 w-10 shrink-0 rounded-xl! bg-paper! ring-0!" />
             Proizvodi na akciji
             <span className="ml-auto rounded-full bg-plum px-2 py-0.5 text-[0.6rem] font-extrabold text-plum-foreground">
               AKCIJA

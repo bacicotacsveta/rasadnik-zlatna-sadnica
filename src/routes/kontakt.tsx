@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { setConsent, useConsent } from "@/lib/consent";
 import { site } from "@/config/site";
 import { pageHead, breadcrumbLd, webPageLd, STORE_ID } from "@/lib/seo";
-import { PageIntro } from "@/components/site/Blocks";
+import { Breadcrumbs } from "@/components/site/Blocks";
 import { btn } from "@/components/site/buttons";
 
 const TITLE = "Kontakt i adresa — Rasadnik Zlatna Sadnica, Velika Drenova";
@@ -56,145 +56,216 @@ function Kontakt() {
 
   return (
     <>
-      <PageIntro
-        eyebrow="Kontakt"
-        title={
-          <>
-            Pozovite nas, <span className="hand text-olive">tu smo</span>
-          </>
-        }
-        crumbs={[{ label: "Početna", to: "/" }, { label: "Kontakt" }]}
-      >
-        <p>
-          Najbrže ćete nas dobiti telefonom. Pozovite za cene, savet oko sadnje ili porudžbinu — ili
-          svratite u rasadnik u Velikoj Drenovi kod Trstenika.
-        </p>
-      </PageIntro>
+      {/* Uvod: levo naslov i kanali kontakta kao lista, desno radno vreme */}
+      <section className="container-x pb-16 pt-6 sm:pt-8">
+        <Breadcrumbs items={[{ label: "Početna", to: "/" }, { label: "Kontakt" }]} />
 
-      <section className="container-x grid gap-6 pb-20 lg:grid-cols-[1.6fr_1fr]">
-        <div className="rounded-[2rem] bg-spruce px-6 py-12 text-center text-spruce-foreground sm:px-10 sm:py-16">
-          <p className="eyebrow text-lime">Broj telefona</p>
-          <a
-            href={site.phoneHref}
-            className="mt-4 block font-serif text-[clamp(2.75rem,11vw,6rem)] font-bold leading-none tracking-tight whitespace-nowrap hover:text-lime"
-          >
-            {site.phone}
-          </a>
-          <p className="mx-auto mt-5 max-w-md text-spruce-foreground/80">
-            Dodirnite broj ili dugme da nas pozovete.
-          </p>
-          <a href={site.phoneHref} className={`${btn({ variant: "amber", size: "lg" })} mt-8`}>
-            <Phone className="h-5 w-5" />
-            Pozovi odmah
-          </a>
-        </div>
-
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <p className="flex items-center gap-2 font-semibold">
-              <Mail className="h-5 w-5 text-amber" />
-              Email
+        <div className="mt-6 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+          <div>
+            <h1 className="display-1 max-w-xl">
+              Javite se, <span className="text-olive">rado ćemo pomoći</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-lg text-muted-foreground">
+              Za cene, savet koju sortu da posadite ili porudžbinu — najbrže je telefonom. Možete i
+              da svratite u rasadnik u Velikoj Drenovi.
             </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-3 inline-block break-all text-sm font-semibold link-underline"
-            >
-              {site.email}
-            </a>
+
+            <ul className="mt-10 divide-y divide-border border-y border-border">
+              <ContactRow
+                href={site.phoneHref}
+                icon={Phone}
+                label="Telefon · najbrži odgovor"
+                value={site.phone}
+                primary
+              />
+              <ContactRow
+                href={`mailto:${site.email}`}
+                icon={Mail}
+                label="Email"
+                value={site.email}
+              />
+              <ContactRow
+                href={mapsUrl}
+                external
+                icon={MapPin}
+                label="Adresa"
+                value={`${site.address.street}, ${site.address.postalCode} ${site.address.city}`}
+              />
+            </ul>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <p className="flex items-center gap-2 font-semibold">
-              <Clock className="h-5 w-5 text-amber" />
+
+          <aside className="self-start rounded-[2rem] bg-paper p-6 ring-1 ring-border sm:p-8">
+            <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-olive">
+              <Clock className="h-4 w-4" aria-hidden="true" />
               Radno vreme
             </p>
-            <dl className="mt-3 space-y-1 text-sm">
+            <dl className="mt-5 space-y-3">
               {site.hours.map((h) => (
-                <div key={h.days} className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">{h.days}</dt>
-                  <dd className="font-semibold">{h.time}</dd>
+                <div
+                  key={h.days}
+                  className="flex items-baseline justify-between gap-4 border-b border-dashed border-border pb-3"
+                >
+                  <dt className="font-semibold">{h.days}</dt>
+                  <dd className="font-serif text-xl tabular-nums">{h.time}</dd>
                 </div>
               ))}
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="font-semibold">Nedelja</dt>
+                <dd className="text-muted-foreground">zatvoreno</dd>
+              </div>
             </dl>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <p className="flex items-center gap-2 font-semibold">
-              <MapPin className="h-5 w-5 text-amber" />
-              Adresa
+            <p className="mt-6 rounded-2xl bg-lime/15 p-4 text-sm leading-relaxed text-bark">
+              Planirate dolazak? Pozovite dan ranije da pripremimo sadnice koje tražite.
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              {site.address.street}, {site.address.postalCode} {site.address.city}
-            </p>
-          </div>
+          </aside>
         </div>
       </section>
 
-      <section className="container-x grid gap-10 pb-24 lg:grid-cols-[1fr_1.6fr]">
-        <div>
-          <h2 className="display-2">Dođite u rasadnik</h2>
-          <p className="mt-4 flex items-start gap-2 text-lg">
-            <MapPin className="mt-1 h-5 w-5 shrink-0 text-amber" />
-            {site.address.street}, {site.address.postalCode} {site.address.city}
-          </p>
-          <p className="mt-2 flex items-start gap-2 text-lg">
-            <Clock className="mt-1 h-5 w-5 shrink-0 text-amber" />
-            {site.hours.map((h) => `${h.days}: ${h.time}`).join(" · ")}
-          </p>
-          {/* TODO(vlasnik): opis puta je ostao od ranije — potvrditi da važi za ovaj rasadnik. */}
-          <p className="mt-4 text-muted-foreground">
-            Iz centra Trstenika pratite put ka Kruševcu oko 10 km, pa skrenite u Selo Velika
-            Drenova. Rasadnik je uz put, parking je u dvorištu, a ima mesta i za prikolicu.
-          </p>
-          <p className="mt-4 text-muted-foreground">
-            Pre dolaska nas pozovite na{" "}
-            <a href={site.phoneHref} className="font-semibold text-foreground link-underline">
-              {site.phone}
-            </a>{" "}
-            da proverimo da li je sadnica koju tražite spremna.
-          </p>
+      {/* Kako poručiti telefonom */}
+      <section className="bg-spruce py-16 text-spruce-foreground">
+        <div className="container-x">
+          <h2 className="display-2 max-w-xl text-white">Poručivanje telefonom u 3 koraka</h2>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-3">
+            {[
+              [
+                "Pozovite nas",
+                "Recite koje sadnice i koliko komada vam treba — pomoći ćemo oko sorte.",
+              ],
+              ["Dogovorimo slanje", "Potvrdimo cenu, adresu i trošak dostave kurirskom službom."],
+              ["Platite pri preuzimanju", "Sadnice stižu na vašu adresu, plaćate kuriru pouzećem."],
+            ].map(([t, d], i) => (
+              <li key={t} className="border-t border-white/20 pt-5">
+                <span className="font-serif text-4xl text-lime tabular-nums">0{i + 1}</span>
+                <p className="mt-3 text-lg font-bold text-white">{t}</p>
+                <p className="mt-1 text-spruce-foreground/75">{d}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div ref={mapRef} className="aspect-[16/10] overflow-hidden rounded-[2rem] bg-muted">
-          {consent !== "all" ? (
-            // Google mapa postavlja svoje kolačiće, pa se učitava tek uz dozvolu posetioca.
-            <div className="grid h-full place-items-center p-6 text-center">
-              <div>
-                <p className="mx-auto max-w-sm text-sm text-muted-foreground">
-                  Mapa je Google servis koji postavlja svoje kolačiće. Prikazujemo je samo ako to
-                  dozvolite.
-                </p>
-                <div className="mt-4 flex flex-col items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setConsent("all")}
-                    className={btn({ variant: "spruce", size: "sm" })}
-                  >
-                    Dozvoli i prikaži mapu
-                  </button>
-                  <a
-                    href={site.mapEmbed.replace("&output=embed", "")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-semibold link-underline"
-                  >
-                    Otvori mapu na Google Maps
-                  </a>
+      </section>
+
+      {/* Mapa sa karticom „Kako do nas" */}
+      <section className="container-x py-20">
+        <div className="relative">
+          <div
+            ref={mapRef}
+            className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-muted sm:aspect-[16/9]"
+          >
+            {consent !== "all" ? (
+              // Google mapa postavlja svoje kolačiće, pa se učitava tek uz dozvolu posetioca.
+              <div className="grid h-full place-items-center p-6 text-center">
+                <div>
+                  <p className="mx-auto max-w-sm text-sm text-muted-foreground">
+                    Mapa je Google servis koji postavlja svoje kolačiće. Prikazujemo je samo ako to
+                    dozvolite.
+                  </p>
+                  <div className="mt-4 flex flex-col items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setConsent("all")}
+                      className={btn({ variant: "spruce", size: "sm" })}
+                    >
+                      Dozvoli i prikaži mapu
+                    </button>
+                    <a
+                      href={site.mapEmbed.replace("&output=embed", "")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold link-underline"
+                    >
+                      Otvori mapu na Google Maps
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-          ) : showMap ? (
-            <iframe
-              title="Mapa — lokacija rasadnika Zlatna Sadnica"
-              src={site.mapEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-full w-full border-0"
-            />
-          ) : (
-            <div className="grid h-full place-items-center text-muted-foreground">
-              Mapa se učitava…
-            </div>
-          )}
+            ) : showMap ? (
+              <iframe
+                title="Mapa — lokacija rasadnika Zlatna Sadnica"
+                src={site.mapEmbed}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0"
+              />
+            ) : (
+              <div className="grid h-full place-items-center text-muted-foreground">
+                Mapa se učitava…
+              </div>
+            )}
+          </div>
+
+          {/* Kartica preko mape (desktop) / ispod mape (telefon) */}
+          <div className="relative -mt-16 mx-4 rounded-3xl bg-card p-6 shadow-lift ring-1 ring-border sm:mx-8 lg:absolute lg:bottom-8 lg:left-8 lg:m-0 lg:max-w-sm">
+            <h2 className="font-serif text-2xl">Kako do rasadnika</h2>
+            {/* TODO(vlasnik): opis puta je ostao od ranije — potvrditi da važi za ovaj rasadnik. */}
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Iz centra Trstenika pratite put ka Kruševcu oko 10 km, pa skrenite u Selo Velika
+              Drenova. Rasadnik je uz put, parking je u dvorištu, a ima mesta i za prikolicu.
+            </p>
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${btn({ variant: "spruce", size: "sm" })} mt-5`}
+            >
+              <Navigation className="h-4 w-4" />
+              Navigacija do nas
+            </a>
+          </div>
         </div>
       </section>
     </>
+  );
+}
+
+const mapsUrl = site.mapEmbed.replace("&output=embed", "");
+
+function ContactRow({
+  href,
+  icon: Icon,
+  label,
+  value,
+  primary,
+  external,
+}: {
+  href: string;
+  icon: typeof Phone;
+  label: string;
+  value: string;
+  primary?: boolean;
+  external?: boolean;
+}) {
+  return (
+    <li>
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="group flex items-center gap-4 py-5"
+      >
+        <span
+          className={
+            primary
+              ? "grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-lime text-bark"
+              : "grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-muted text-olive"
+          }
+        >
+          <Icon className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            {label}
+          </span>
+          <span
+            className={
+              primary
+                ? "block font-serif text-2xl tabular-nums sm:text-3xl"
+                : "block break-words text-lg font-semibold"
+            }
+          >
+            {value}
+          </span>
+        </span>
+        <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+      </a>
+    </li>
   );
 }
