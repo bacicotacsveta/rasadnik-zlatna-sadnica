@@ -19,18 +19,26 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
+/** Klik na logo uvek vodi na vrh početne (i kad je posetilac već na početnoj). */
+export function toHomeTop() {
+  if (window.location.pathname === "/")
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+}
+
 export function Logo({
   className,
   tone = "dark",
-  to = "/",
 }: {
   className?: string;
   tone?: "dark" | "light";
-  to?: string;
 }) {
   return (
     <Link
-      to={to}
+      to="/"
+      onClick={toHomeTop}
       aria-label="Rasadnik Zlatna Sadnica — početna"
       className={cn("flex min-h-11 shrink-0 items-center gap-2.5", className)}
     >

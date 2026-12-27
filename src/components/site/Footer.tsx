@@ -1,8 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Clock, Globe, Mail, MapPin, Phone, ShieldCheck, Sprout, Truck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Clock,
+  Globe,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Sprout,
+  Truck,
+} from "lucide-react";
 import { useCategories } from "@/lib/catalog";
 import { site } from "@/config/site";
-import { LogoMark } from "./Logo";
+import { LogoMark, toHomeTop } from "./Logo";
 
 /** Veliki poziv na razgovor iznad footera. */
 function CallCard() {
@@ -97,7 +107,12 @@ export function Footer() {
       <div className="relative mt-6 overflow-hidden rounded-t-[2.5rem] bg-bark pb-28 text-bark-foreground lg:pb-10">
         <div className="container-x grid gap-x-10 gap-y-12 pt-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1fr_1fr]">
           <div>
-            <Link to="/" className="flex items-center gap-3">
+            <Link
+              to="/"
+              onClick={toHomeTop}
+              aria-label="Rasadnik Zlatna Sadnica — početna"
+              className="flex items-center gap-3"
+            >
               <LogoMark />
               <p className="min-w-0 font-serif text-2xl font-bold leading-tight tracking-tight">
                 Zlatna Sadnica
@@ -169,7 +184,10 @@ export function Footer() {
             <h2 className="eyebrow text-lime">Kontakt</h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
-                <a href={site.phoneHref} className="inline-flex min-h-11 items-center gap-2 text-lg font-bold">
+                <a
+                  href={site.phoneHref}
+                  className="inline-flex min-h-11 items-center gap-2 text-lg font-bold"
+                >
                   <Phone className="h-4 w-4 text-lime" />
                   {site.phone}
                 </a>
@@ -221,27 +239,6 @@ export function Footer() {
               Politika kolačića
             </Link>
           </p>
-        </div>
-
-        <div className="container-x mt-6 flex justify-center pb-2">
-          <a
-            href={site.agency.url}
-            target="_blank"
-            rel="noopener"
-            className="group inline-flex min-h-11 items-center gap-3 rounded-full border border-lime/40 bg-bark-foreground/5 py-2 pr-5 pl-2 text-sm text-bark-foreground shadow-[0_0_30px_-8px_var(--lime)] transition-all hover:-translate-y-0.5 hover:border-lime hover:bg-lime/10 hover:shadow-[0_0_40px_-6px_var(--lime)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
-          >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-lime font-serif text-base font-extrabold text-bark">
-              V
-            </span>
-            <span className="text-bark-foreground/75">Izrada sajta:</span>
-            <span className="font-serif text-lg font-extrabold tracking-tight text-lime">
-              {site.agency.name}
-            </span>
-            <span aria-hidden="true" className="text-lime transition-transform group-hover:translate-x-1">
-              →
-            </span>
-            <span className="sr-only"> (otvara se u novom prozoru)</span>
-          </a>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Phone, Search, ShoppingBag, Sprout, X } from "lucide-react";
+import { ChevronDown, LayoutGrid, Menu, Phone, Search, ShoppingBag, Sprout, X } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { formatPrice } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
@@ -207,6 +207,23 @@ export function Header() {
             </button>
             <CartButton />
           </div>
+        </div>
+
+        {/* Samo telefon: dugme „Kategorije proizvoda" ispod glavne trake */}
+        <div className="container-x pb-2.5 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-expanded={open}
+            aria-haspopup="dialog"
+            className="flex h-11 w-full items-center gap-3 rounded-full bg-spruce pl-1.5 pr-4 text-left text-spruce-foreground transition-colors active:bg-olive"
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-bark">
+              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="flex-1 text-sm font-bold">Kategorije proizvoda</span>
+            <ChevronDown className="h-4 w-4 text-lime" aria-hidden="true" />
+          </button>
         </div>
 
         {/* Pretraga se otvara ispod trake */}
