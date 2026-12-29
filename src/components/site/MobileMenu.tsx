@@ -21,6 +21,7 @@ import { site } from "@/config/site";
 import { mainNav } from "@/site-routes";
 import { cn } from "@/lib/utils";
 import { AllIcon, CategoryIcon, SaleIcon } from "./CategoryIcon";
+import { toHomeTop } from "./Logo";
 
 type Tab = "proizvodi" | "info";
 
@@ -66,10 +67,10 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
         <Hero onClose={onClose} />
 
         {/* Tabovi kao segmentirani prekidač */}
-        <div className="relative z-10 -mt-6 px-5">
+        <div className="relative z-10 px-5 pt-3">
           <div
             role="tablist"
-            className="grid grid-cols-2 rounded-2xl bg-card p-1 shadow-lift ring-1 ring-black/5"
+            className="grid grid-cols-2 rounded-xl bg-card p-1 ring-1 ring-border"
           >
             {(
               [
@@ -87,14 +88,14 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
                   setParent(null);
                 }}
                 className={cn(
-                  "relative h-11 rounded-xl text-sm font-bold transition-colors",
+                  "relative h-9 rounded-lg text-sm font-bold transition-colors",
                   tab === id ? "text-spruce-foreground" : "text-muted-foreground",
                 )}
               >
                 {tab === id && (
                   <motion.span
                     layoutId="mm-tab"
-                    className="absolute inset-0 rounded-xl bg-spruce"
+                    className="absolute inset-0 rounded-lg bg-spruce"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
@@ -122,30 +123,23 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.18 }}
-                className="px-5 pb-6 pt-5"
+                className="px-5 pb-6 pt-3"
               >
                 {/* Istaknuto: akcija preko cele širine */}
                 <Link
                   to="/akcija"
                   onClick={onClose}
-                  className="flex items-center gap-4 rounded-3xl bg-plum p-4 text-plum-foreground"
+                  className="flex min-h-11 items-center gap-3 rounded-xl bg-plum px-3 py-2 text-plum-foreground"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/15">
-                    <SaleIcon className="h-6 w-6" />
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/15">
+                    <SaleIcon className="h-4 w-4" />
                   </span>
-                  <span className="flex-1">
-                    <span className="block text-xs font-bold uppercase tracking-wider text-white/70">
-                      Popusti dok traju zalihe
-                    </span>
-                    <span className="block font-serif text-xl leading-tight">
-                      Proizvodi na akciji
-                    </span>
-                  </span>
-                  <ArrowUpRight className="h-5 w-5" />
+                  <span className="flex-1 text-sm font-bold">Proizvodi na akciji</span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
 
-                <div className="mb-3 mt-6 flex items-end justify-between">
-                  <p className="font-serif text-xl">Kategorije</p>
+                <div className="mb-2 mt-5 flex items-end justify-between">
+                  <p className="font-serif text-lg">Kategorije</p>
                   <Link
                     to="/svi-artikli"
                     onClick={onClose}
@@ -160,16 +154,17 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
                   variants={list}
                   initial="hidden"
                   animate="show"
-                  className="grid grid-cols-2 gap-2.5"
+                  className="divide-y divide-border overflow-hidden rounded-2xl bg-card ring-1 ring-border"
                 >
                   <motion.li variants={item}>
                     <Link
                       to="/svi-artikli"
                       onClick={onClose}
-                      className="flex h-full flex-col justify-between rounded-3xl bg-lime p-3.5 text-bark active:scale-[0.98]"
+                      className="flex min-h-12 items-center gap-3 px-3 py-1.5 font-bold text-spruce transition-colors active:bg-muted"
                     >
-                      <AllIcon className="h-14 w-14 ring-2! ring-white/60!" />
-                      <span className="mt-3 block font-bold leading-snug">Cela ponuda</span>
+                      <AllIcon className="h-9 w-9 shrink-0" />
+                      <span className="flex-1 text-sm">Cela ponuda</span>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </Link>
                   </motion.li>
                   {categories.map((c) => (
@@ -204,12 +199,20 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
 function Hero({ onClose }: { onClose: () => void }) {
   const { count, subtotal, setOpen } = useCart();
   return (
-    <div className="relative overflow-hidden bg-spruce px-5 pb-10 pt-4 text-spruce-foreground">
+    <div className="relative overflow-hidden bg-spruce px-5 pb-4 pt-4 text-spruce-foreground">
       <div className="relative flex items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-lime">
+        <Link
+          to="/"
+          onClick={() => {
+            toHomeTop();
+            onClose();
+          }}
+          aria-label="Početna stranica"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-lime transition-colors hover:bg-white/20"
+        >
           <Sprout className="h-3.5 w-3.5" aria-hidden="true" />
           {site.shortName}
-        </span>
+        </Link>
         <button
           type="button"
           onClick={() => {
@@ -238,9 +241,6 @@ function Hero({ onClose }: { onClose: () => void }) {
           <X className="h-5 w-5" />
         </button>
       </div>
-      <p className="mt-5 font-serif text-3xl leading-tight">
-        Šta sadite <span className="italic text-lime">ove sezone?</span>
-      </p>
       <MenuSearch onDone={onClose} />
     </div>
   );
@@ -259,7 +259,7 @@ function MenuSearch({ onDone }: { onDone: () => void }) {
     <form
       role="search"
       onSubmit={submit}
-      className="mt-4 flex h-14 w-full items-center gap-2 overflow-hidden rounded-2xl bg-white p-1.5 pl-4 text-foreground shadow-lg ring-2 ring-transparent transition-shadow focus-within:ring-lime"
+      className="mt-3 flex h-11 w-full items-center gap-2 overflow-hidden rounded-xl bg-white p-1 pl-3 text-foreground ring-2 ring-transparent transition-shadow focus-within:ring-lime"
     >
       <label htmlFor="pretraga-m" className="sr-only">
         Pretraga sadnica
@@ -288,7 +288,7 @@ function MenuSearch({ onDone }: { onDone: () => void }) {
       )}
       <button
         type="submit"
-        className="inline-flex h-full shrink-0 items-center gap-1.5 rounded-xl bg-lime px-4 text-sm font-bold text-bark transition-colors hover:bg-lime/85 active:scale-95"
+        className="inline-flex h-full shrink-0 items-center gap-1.5 rounded-lg bg-lime px-3.5 text-sm font-bold text-bark transition-colors hover:bg-lime/85 active:scale-95"
       >
         Traži
       </button>
@@ -310,22 +310,18 @@ function Tile({
 }) {
   const body = (
     <>
-      <span className="flex w-full items-start justify-between gap-2">
-        <CategoryIcon slug={slug} className="h-14 w-14 shrink-0 bg-paper! text-spruce" />
-        {more ? (
-          <span className="rounded-full bg-lime/25 px-2 py-0.5 text-xs font-bold text-olive">
-            +{more}
-          </span>
-        ) : null}
-      </span>
-      <span className="mt-3 flex w-full items-end justify-between gap-1">
-        <span className="text-sm font-semibold leading-snug">{name}</span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-      </span>
+      <CategoryIcon slug={slug} className="h-9 w-9 shrink-0 bg-paper! text-spruce" />
+      <span className="flex-1 text-sm font-semibold leading-snug">{name}</span>
+      {more ? (
+        <span className="rounded-full bg-lime/25 px-2 py-0.5 text-xs font-bold text-olive">
+          +{more}
+        </span>
+      ) : null}
+      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
     </>
   );
   const cls =
-    "flex h-full w-full flex-col items-start justify-between rounded-3xl bg-card p-3.5 text-left ring-1 ring-border transition-all hover:ring-spruce/50 active:scale-[0.98]";
+    "flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left transition-colors active:bg-muted";
   return more ? (
     <button
       type="button"
@@ -341,7 +337,7 @@ function Tile({
       params={{ kategorija: slug }}
       onClick={onClick}
       className={cls}
-      activeProps={{ className: "ring-2! ring-spruce! bg-spruce/5" }}
+      activeProps={{ className: "bg-spruce/5 font-bold text-spruce" }}
     >
       {body}
     </Link>

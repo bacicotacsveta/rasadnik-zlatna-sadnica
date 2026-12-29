@@ -240,6 +240,38 @@ export function Footer() {
             </Link>
           </p>
         </div>
+
+        {/* Potpis autora sajta */}
+        <div className="container-x mt-10 flex flex-col items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="h-px w-full max-w-md bg-gradient-to-r from-transparent via-lime/40 to-transparent"
+          />
+          <a
+            href={site.agency.url}
+            target="_blank"
+            rel="noopener"
+            className="group relative inline-flex min-h-12 items-center gap-4 overflow-hidden rounded-full bg-gradient-to-b from-bark-foreground/[0.09] to-bark-foreground/[0.03] py-1.5 pl-6 pr-1.5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.08),0_10px_40px_-12px_var(--lime)] ring-1 ring-lime/25 transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.12),0_16px_56px_-10px_var(--lime)] hover:ring-lime/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
+          >
+            {/* Odsjaj koji prelazi preko dugmeta na hover */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[420%] motion-reduce:hidden"
+            />
+            <span className="relative text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-bark-foreground/55 transition-colors duration-300 group-hover:text-bark-foreground/85">
+              Dizajn i razvoj
+            </span>
+            <span className="relative inline-flex items-center gap-2 rounded-full bg-lime py-2 pl-4 pr-2 text-bark shadow-[0_4px_20px_-4px_var(--lime)]">
+              <span className="font-serif text-base font-extrabold tracking-tight">
+                {site.agency.name}
+              </span>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-bark text-lime transition-transform duration-500 group-hover:rotate-45">
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </span>
+            </span>
+            <span className="sr-only"> (otvara se u novom prozoru)</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

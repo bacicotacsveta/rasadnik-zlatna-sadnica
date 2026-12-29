@@ -53,7 +53,7 @@ export const site = {
   // potvrda preko DNS-a (Domain property), pa ovo najčešće ostaje prazno.
   verification: { google: "tTvVJeLMLibhY9i1sCI6wAdFr8pbdbA18h7moGTAmkQ", bing: "" },
   // Autor sajta (potpis u footeru).
-  agency: { name: "VelByte", url: "https://velbyte.netlify.app/" },
+  agency: { name: "VelByte", url: "https://velbyte.rs/" },
   // Google Analytics 4 ID merenja (učitava se samo uz saglasnost za kolačiće).
   // Prazno = analitika isključena. Upiši novi G-… ID kad bude napravljen.
   gaId: "",
