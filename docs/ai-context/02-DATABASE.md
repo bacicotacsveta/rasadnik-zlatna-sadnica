@@ -66,3 +66,8 @@ Insert u `customers`/`orders`/`order_items` ide samo kroz `create_order`.
 ## Začinsko bilje (dec 2026)
 - `supabase/zacinsko-bilje.sql`: kategorija `zacinsko-bilje` + 5 sadnica (nana-mojito, zalfija, origano, bosiljak, santolina), po 350 din, sa opisima. Slike/ikonica se dodaju naknadno (ikonica: `public/ikonice/zacinsko-bilje.webp` + slug u PHOTO listi u `CategoryIcon.tsx`).
 - Tekst kategorije (uvod, saveti, FAQ) u `src/data/category-content.ts`.
+
+## plant_extra_categories (2026-12-29)
+- (plant_id, category_id) PK; sadnica se prikazuje i u dodatnoj kategoriji, adresa ostaje u glavnoj (plants.category_id).
+- Javno čitanje, upis samo admin. Punjenje: `supabase/stare-sorte-dodatna-kategorija.sql` (25 starih sorti → „Stare sorte voća“).
+- Čita `src/lib/catalog.ts` (fetchExtraLinks; greška = nema dodatnih), prerender/sitemap preko buildCatalog(extra).

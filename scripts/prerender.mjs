@@ -72,13 +72,15 @@ async function fetchCatalog() {
     return res.json();
   };
   try {
-    const [categories, plants] = await Promise.all([
+    const [categories, plants, extra] = await Promise.all([
       get("categories?select=id,slug,name,parent_id,sort_order"),
       get(
-        "plants?select=slug,name,description,price,sale_price,price_on_request,image_url,created_at,updated_at,category:categories!inner(slug)&limit=5000",
+        "plants?select=id,slug,name,description,price,sale_price,price_on_request,image_url,created_at,updated_at,category:categories!plants_category_id_fkey!inner(slug)&limit=5000",
       ),
+      // Dodatne kategorije (npr. „Stare sorte voća“); bez tabele → prazno.
+      get("plant_extra_categories?select=plant_id,category:categories!inner(slug)").catch(() => []),
     ]);
-    return buildCatalog(categories, plants);
+    return buildCatalog(categories, plants, extra);
   } catch (e) {
     console.warn(`[prerender] katalog nije učitan (${e.message}) — samo osnovne stranice`);
     return null;

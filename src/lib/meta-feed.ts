@@ -89,7 +89,7 @@ async function fetchFeedPlants(): Promise<FeedPlant[]> {
     const { data, error } = await supabase
       .from("plants")
       .select(
-        "id,name,slug,description,price,sale_price,price_on_request,image_url,stock_status,category:categories!inner(name,slug,parent:categories!parent_id(name))",
+        "id,name,slug,description,price,sale_price,price_on_request,image_url,stock_status,category:categories!plants_category_id_fkey!inner(name,slug,parent:categories!parent_id(name))",
       )
       .order("created_at", { ascending: true })
       .range(from, from + PAGE - 1);

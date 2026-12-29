@@ -168,7 +168,7 @@ async function uniquePlantSlug(name: string): Promise<string> {
 // --- Sadnice --------------------------------------------------------------------
 
 // "*" umesto spiska kolona: gallery_urls postoji tek posle najnovijeg supabase/schema.sql.
-const PLANT_COLS = "*,category:categories(name,slug)";
+const PLANT_COLS = "*,category:categories!plants_category_id_fkey(name,slug)";
 
 /** Sve sadnice, i neaktivne (admin ih vidi zahvaljujući RLS politici). */
 export async function listPlants(): Promise<AdminPlant[]> {

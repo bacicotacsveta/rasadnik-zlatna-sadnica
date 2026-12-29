@@ -15,7 +15,7 @@ const get = async (q) => {
 };
 const categories = await get("categories?select=id,slug,name,parent_id,sort_order");
 const plants = await get(
-  "plants?select=slug,name,description,price,sale_price,price_on_request,image_url,created_at,updated_at,category:categories!inner(slug)&limit=5000",
+  "plants?select=slug,name,description,price,sale_price,price_on_request,image_url,created_at,updated_at,category:categories!plants_category_id_fkey!inner(slug)&limit=5000",
 );
 const catalog = buildCatalog(categories, plants);
 

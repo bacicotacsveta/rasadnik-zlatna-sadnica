@@ -290,6 +290,30 @@ drop policy if exists "plants_admin_delete" on public.plants;
 create policy "plants_admin_delete" on public.plants
   for delete to authenticated using ((select public.is_admin()));
 
+-- plant_extra_categories: ista sadnica prikazana i u DODATNIM kategorijama
+-- (npr. Kruška Kaluđerka: glavna „Sadnice kruške“, dodatna „Stare sorte voća“).
+-- Adresa sadnice ostaje u glavnoj kategoriji (plants.category_id).
+create table if not exists public.plant_extra_categories (
+  plant_id    uuid not null references public.plants (id) on delete cascade,
+  category_id uuid not null references public.categories (id) on delete cascade,
+  primary key (plant_id, category_id)
+);
+create index if not exists plant_extra_categories_category_idx
+  on public.plant_extra_categories (category_id);
+
+grant select on public.plant_extra_categories to anon, authenticated;
+grant insert, update, delete on public.plant_extra_categories to authenticated;
+alter table public.plant_extra_categories enable row level security;
+
+drop policy if exists "plant_extra_categories_public_read" on public.plant_extra_categories;
+create policy "plant_extra_categories_public_read" on public.plant_extra_categories
+  for select to anon, authenticated using (true);
+
+drop policy if exists "plant_extra_categories_admin_write" on public.plant_extra_categories;
+create policy "plant_extra_categories_admin_write" on public.plant_extra_categories
+  for all to authenticated
+  using ((select public.is_admin())) with check ((select public.is_admin()));
+
 -- customers / orders / order_items: samo admin (čitanje, izmena, brisanje).
 -- Upis NE postoji kao politika — porudžbine nastaju isključivo kroz create_order().
 drop policy if exists "customers_admin_select" on public.customers;

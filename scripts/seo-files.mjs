@@ -66,9 +66,10 @@ export function readSiteFacts(root) {
     street: f("street"),
     city: f("city"),
     postalCode: f("postalCode"),
-    hours: [...siteTs.matchAll(/days:\s*"([^"]+)",\s*time:\s*"([^"]+)"/g)]
-      .map((m) => `${m[1].toLowerCase()} ${m[2]}`)
-      .join(", ") || `${f("days").toLowerCase()} ${f("time")}`,
+    hours:
+      [...siteTs.matchAll(/days:\s*"([^"]+)",\s*time:\s*"([^"]+)"/g)]
+        .map((m) => `${m[1].toLowerCase()} ${m[2]}`)
+        .join(", ") || `${f("days").toLowerCase()} ${f("time")}`,
     minOrder: Number(min[1]),
   };
 }
@@ -119,13 +120,22 @@ const xml = (s) =>
  *  - sadnice: `canonical: false` za duplikat (isti naziv i isti opis na drugoj adresi) — glavna
  *    je najstarija, isto pravilo kao fetchCanonicalPlant u src/lib/catalog.ts.
  */
-export function buildCatalog(categories, plants) {
+export function buildCatalog(categories, plants, extra = []) {
   const price = (p) => (p.price_on_request || p.price == null ? null : (p.sale_price ?? p.price));
   const byCategory = new Map();
   for (const p of plants) {
     const list = byCategory.get(p.category.slug) ?? [];
     list.push(p);
     byCategory.set(p.category.slug, list);
+  }
+  // Dodatne kategorije: sadnica se broji i tamo (adresa joj ostaje u glavnoj kategoriji).
+  const byId = new Map(plants.filter((p) => p.id).map((p) => [p.id, p]));
+  for (const l of extra) {
+    const p = byId.get(l.plant_id);
+    if (!p || !l.category?.slug) continue;
+    const list = byCategory.get(l.category.slug) ?? [];
+    list.push(p);
+    byCategory.set(l.category.slug, list);
   }
   const sorted = [...categories].sort(
     (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.name.localeCompare(b.name, "sr"),

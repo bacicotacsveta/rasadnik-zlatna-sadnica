@@ -62,10 +62,31 @@ export function byCategoryOrder(
   return (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.name.localeCompare(b.name, "sr");
 }
 
+/**
+ * Dodatne kategorije sadnica (tabela plant_extra_categories): ista sadnica se prikazuje i u
+ * drugoj kategoriji, a adresa joj ostaje u glavnoj. Greška (npr. tabela još nije napravljena)
+ * ne obara sajt — tada jednostavno nema dodatnih kategorija.
+ */
+async function fetchExtraLinks(): Promise<{ plantId: string; categorySlug: string }[]> {
+  const { data, error } = await supabase
+    .from("plant_extra_categories")
+    .select("plant_id,category:categories!inner(slug),plant:plants!inner(id)");
+  if (error || !data) return [];
+  return (data as unknown as { plant_id: string; category: { slug: string } }[]).map((r) => ({
+    plantId: r.plant_id,
+    categorySlug: r.category.slug,
+  }));
+}
+
 /** Sve kategorije (glavne i podkategorije), svaka sa svojom decom i nadređenom. */
 async function fetchAllCategories(): Promise<Category[]> {
-  const { data, error } = await supabase.from("categories").select("*, plants(count)");
+  const [{ data, error }, extra] = await Promise.all([
+    supabase.from("categories").select("*, plants!plants_category_id_fkey(count)"),
+    fetchExtraLinks(),
+  ]);
   if (error) throw new Error(CATALOG_ERROR);
+  const extraCount = new Map<string, number>();
+  for (const l of extra) extraCount.set(l.categorySlug, (extraCount.get(l.categorySlug) ?? 0) + 1);
   const rows = [...(data as unknown as CategoryRow[])].sort(byCategoryOrder);
   const byId = new Map(rows.map((r) => [r.id, r]));
   const build = (r: CategoryRow): Category => {
@@ -77,7 +98,10 @@ async function fetchAllCategories(): Promise<Category[]> {
       slug: r.slug,
       description: r.description ?? null,
       image_url: r.image_url ?? null,
-      plantCount: (r.plants?.[0]?.count ?? 0) + children.reduce((s, c) => s + c.plantCount, 0),
+      plantCount:
+        (r.plants?.[0]?.count ?? 0) +
+        (extraCount.get(r.slug) ?? 0) +
+        children.reduce((s, c) => s + c.plantCount, 0),
       parent: parent ? { name: parent.name, slug: parent.slug } : null,
       children,
     };
@@ -88,7 +112,7 @@ async function fetchAllCategories(): Promise<Category[]> {
 // Kartica sadnice ne prikazuje opis, pa se on za spiskove ne šalje u stranicu (opisi imaju i
 // po 1.400 znakova; sa njima je HTML stranice „Svi proizvodi" bio 1,3 MB).
 const CARD_SELECT =
-  "id,name,slug,price,sale_price,price_on_request,image_url,hover_image_url,stock_status,created_at,category:categories!inner(name,slug)";
+  "id,name,slug,price,sale_price,price_on_request,image_url,hover_image_url,stock_status,created_at,category:categories!plants_category_id_fkey!inner(name,slug)";
 const PLANT_SELECT = `description,${CARD_SELECT}`;
 
 /** Najveća dužina opisa u spisku (prikaz „lista" na stranici kategorije pokazuje tri reda). */
@@ -125,14 +149,33 @@ export async function fetchPlants(
   const withExcerpt = opts.description === "excerpt";
   // `string` (ne doslovni tip): supabase-js inače pokušava da izvede tip reda iz obe varijante.
   const columns: string = withExcerpt ? PLANT_SELECT : CARD_SELECT;
+  const slugs = [...(opts.categorySlug ? [opts.categorySlug] : []), ...(opts.categorySlugs ?? [])];
   let q = supabase.from("plants").select(columns).order("created_at", { ascending: false });
   if (opts.categorySlug) q = q.eq("category.slug", opts.categorySlug);
   if (opts.categorySlugs?.length) q = q.in("category.slug", opts.categorySlugs);
   if (opts.onSale) q = q.not("sale_price", "is", null);
   if (opts.limit) q = q.limit(opts.limit);
-  const { data, error } = await q;
-  if (error) throw new Error(CATALOG_ERROR);
-  return (data as unknown as Plant[]).map((p) => ({
+  // Sadnice kojima je ova kategorija DODATNA (glavna im je neka druga).
+  const extraIds = slugs.length
+    ? (await fetchExtraLinks()).filter((l) => slugs.includes(l.categorySlug)).map((l) => l.plantId)
+    : [];
+  const [main, more] = await Promise.all([
+    q,
+    extraIds.length
+      ? (() => {
+          let e = supabase.from("plants").select(columns).in("id", extraIds);
+          if (opts.onSale) e = e.not("sale_price", "is", null);
+          return e;
+        })()
+      : Promise.resolve({ data: [], error: null }),
+  ]);
+  if (main.error || more.error) throw new Error(CATALOG_ERROR);
+  const seen = new Set<string>();
+  let rows = [...(main.data as unknown as Plant[]), ...((more.data ?? []) as unknown as Plant[])]
+    .filter((p) => !seen.has(p.id) && seen.add(p.id))
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  if (opts.limit) rows = rows.slice(0, opts.limit);
+  return rows.map((p) => ({
     ...p,
     description: withExcerpt ? excerpt(p.description) : "",
   }));
@@ -148,7 +191,7 @@ export async function fetchCanonicalPlant(
 ): Promise<{ slug: string; category: { slug: string } } | null> {
   const { data, error } = await supabase
     .from("plants")
-    .select("slug,description,created_at,category:categories!inner(slug)")
+    .select("slug,description,created_at,category:categories!plants_category_id_fkey!inner(slug)")
     .eq("name", p.name);
   if (error || !data) return null;
   const rows = data as unknown as {
@@ -170,7 +213,7 @@ export async function fetchPlant(categorySlug: string, slug: string): Promise<Pl
   // supabase/schema.sql, a stranica sadnice mora da radi i pre toga.
   const { data, error } = await supabase
     .from("plants")
-    .select("*,category:categories!inner(name,slug)")
+    .select("*,category:categories!plants_category_id_fkey!inner(name,slug)")
     .eq("slug", slug)
     .eq("category.slug", categorySlug)
     .maybeSingle();
