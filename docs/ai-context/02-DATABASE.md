@@ -69,5 +69,5 @@ Insert u `customers`/`orders`/`order_items` ide samo kroz `create_order`.
 
 ## plant_extra_categories (2026-12-29)
 - (plant_id, category_id) PK; sadnica se prikazuje i u dodatnoj kategoriji, adresa ostaje u glavnoj (plants.category_id).
-- Javno čitanje, upis samo admin. Punjenje: `supabase/stare-sorte-dodatna-kategorija.sql` (25 starih sorti → „Stare sorte voća“).
+- Javno čitanje, upis samo admin. Punjenje: `supabase/stare-sorte-dodatna-kategorija.sql` (20 starih sorti sa rasadnikmango.rs → „Stare sorte voća“).
 - Čita `src/lib/catalog.ts` (fetchExtraLinks; greška = nema dodatnih), prerender/sitemap preko buildCatalog(extra).
