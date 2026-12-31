@@ -140,9 +140,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       // Potvrda vlasništva (Search Console / Bing) — samo ako je vrednost upisana u site.ts.
-      ...(site.verification.google
-        ? [{ name: "google-site-verification", content: site.verification.google }]
-        : []),
+      // Google: više naloga (npr. naš i klijentov) → po jedna oznaka za svaki kod.
+      ...site.verification.google
+        .filter(Boolean)
+        .map((content) => ({ name: "google-site-verification", content })),
       ...(site.verification.bing
         ? [{ name: "msvalidate.01", content: site.verification.bing }]
         : []),
